@@ -1,0 +1,351 @@
+{
+  "metadata": {
+    "question_id": "q4_permissions",
+    "condition": "concept_index",
+    "rep": 0,
+    "model": "claude-sonnet-4-6",
+    "timestamp": "2026-02-27T17:27:20.919606+00:00"
+  },
+  "transcript": {
+    "messages": [
+      {
+        "index": 0,
+        "timestamp": 2.815,
+        "role": "system",
+        "content_type": "text",
+        "content": {
+          "subtype": "init",
+          "data": {
+            "type": "system",
+            "subtype": "init",
+            "cwd": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree",
+            "session_id": "e5189eec-96c1-4688-8413-8212a8bfd574",
+            "tools": [
+              "Task",
+              "TaskOutput",
+              "Bash",
+              "Glob",
+              "Grep",
+              "ExitPlanMode",
+              "Read",
+              "Edit",
+              "Write",
+              "NotebookEdit",
+              "WebFetch",
+              "TodoWrite",
+              "WebSearch",
+              "TaskStop",
+              "AskUserQuestion",
+              "Skill",
+              "EnterPlanMode",
+              "EnterWorktree",
+              "ToolSearch"
+            ],
+            "mcp_servers": [
+              {
+                "name": "claude.ai Gmail",
+                "status": "needs-auth"
+              },
+              {
+                "name": "claude.ai Google Calendar",
+                "status": "needs-auth"
+              }
+            ],
+            "model": "claude-sonnet-4-6",
+            "permissionMode": "bypassPermissions",
+            "slash_commands": [
+              "keybindings-help",
+              "debug",
+              "compact",
+              "context",
+              "cost",
+              "init",
+              "pr-comments",
+              "release-notes",
+              "review",
+              "security-review",
+              "extra-usage",
+              "insights"
+            ],
+            "apiKeySource": "none",
+            "claude_code_version": "2.1.52",
+            "output_style": "default",
+            "agents": [
+              "Bash",
+              "general-purpose",
+              "statusline-setup",
+              "Explore",
+              "Plan"
+            ],
+            "skills": [
+              "keybindings-help",
+              "debug"
+            ],
+            "plugins": [],
+            "uuid": "7477baa5-9fbc-45ce-9629-4771dbe9523e",
+            "fast_mode_state": "off"
+          }
+        }
+      },
+      {
+        "index": 1,
+        "timestamp": 4.324,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": ".concept-index.json"
+          },
+          "id": "toolu_0135d9FV1QBseHiwhAPibPWB"
+        }
+      },
+      {
+        "index": 2,
+        "timestamp": 4.465,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_0135d9FV1QBseHiwhAPibPWB",
+          "content": "     1\u2192{\n     2\u2192  \"version\": 2,\n     3\u2192  \"strategy\": \"top_down\",\n     4\u2192  \"generated_at\": \"2026-02-27T00:00:00Z\",\n     5\u2192  \"concepts\": {\n     6\u2192    \"part-management\": {\n     7\u2192      \"description\": \"Parts catalog, hierarchical categories, bill of materials (BOM), part parameters, pricing, and supplier/manufacturer part links\",\n     8\u2192      \"files\": [\n     9\u2192        {\"path\": \"src/backend/InvenTree/part/models.py\", \"role\": \"model\"},\n    10\u2192        {\"path\": \"src/backend/InvenTree/part/api.py\", \"role...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 3,
+        "timestamp": 10.484,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "The concept index clearly points to the **`user-auth`** concept (RBAC, permission rulesets, OAuth2 scopes) and the **`api-framework`** concept (core permissions). Let me read the key permission-related files to confirm their contents."
+      },
+      {
+        "index": 4,
+        "timestamp": 10.904,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/users/permissions.py"
+          },
+          "id": "toolu_014ypwx6Ph3yyG18kUYwC29n"
+        }
+      },
+      {
+        "index": 5,
+        "timestamp": 11.265,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_014ypwx6Ph3yyG18kUYwC29n",
+          "content": "     1\u2192# @concept: user-auth\n     2\u2192# @docs: docs/docs/api/schema/auth.md, docs/docs/api/schema/user.md\n     3\u2192# @related: api-framework, common-settings, notifications\n     4\u2192\n     5\u2192\"\"\"Helper functions for user permission checks.\"\"\"\n     6\u2192\n     7\u2192from typing import Optional\n     8\u2192\n     9\u2192from django.contrib.auth.models import User\n    10\u2192from django.db import models\n    11\u2192from django.db.models.query import Prefetch, QuerySet\n    12\u2192\n    13\u2192import InvenTree.cache\n    14\u2192from users.ruleset im...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 6,
+        "timestamp": 11.266,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/users/ruleset.py"
+          },
+          "id": "toolu_01PrRwubqNx9nQcDSAEGuzj5"
+        }
+      },
+      {
+        "index": 7,
+        "timestamp": 11.597,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01PrRwubqNx9nQcDSAEGuzj5",
+          "content": "     1\u2192# @concept: user-auth\n     2\u2192# @docs: docs/docs/api/schema/auth.md, docs/docs/api/schema/user.md\n     3\u2192# @related: api-framework, common-settings, notifications\n     4\u2192\n     5\u2192\"\"\"Ruleset definitions which control the InvenTree user permissions.\"\"\"\n     6\u2192\n     7\u2192from django.conf import settings\n     8\u2192from django.utils.translation import gettext_lazy as _\n     9\u2192\n    10\u2192from generic.enums import StringEnum\n    11\u2192\n    12\u2192\n    13\u2192class RuleSetEnum(StringEnum):\n    14\u2192    \"\"\"Enumeration of...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 8,
+        "timestamp": 11.606,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/InvenTree/permissions.py"
+          },
+          "id": "toolu_01MgrNBAatUxy5g7xnRFFHZH"
+        }
+      },
+      {
+        "index": 9,
+        "timestamp": 11.609,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01MgrNBAatUxy5g7xnRFFHZH",
+          "content": "     1\u2192# @concept: api-framework\n     2\u2192# @docs: docs/docs/api/index.md, docs/docs/develop/architecture.md\n     3\u2192# @related: user-auth, common-settings, plugin-system\n     4\u2192\n     5\u2192\"\"\"Permission set for InvenTree.\"\"\"\n     6\u2192\n     7\u2192from functools import wraps\n     8\u2192from typing import Optional\n     9\u2192\n    10\u2192from oauth2_provider.contrib.rest_framework import TokenMatchesOASRequirements\n    11\u2192from oauth2_provider.contrib.rest_framework.authentication import OAuth2Authentication\n    12\u2192from res...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 10,
+        "timestamp": 11.989,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/users/oauth2_scopes.py"
+          },
+          "id": "toolu_01HZptuiiFbD8NGJbmWQzfdG"
+        }
+      },
+      {
+        "index": 11,
+        "timestamp": 12.003,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01HZptuiiFbD8NGJbmWQzfdG",
+          "content": "     1\u2192# @concept: user-auth\n     2\u2192# @docs: docs/docs/api/schema/auth.md, docs/docs/api/schema/user.md\n     3\u2192# @related: api-framework, common-settings, notifications\n     4\u2192\n     5\u2192\"\"\"Static scope definitions for OAuth2 scopes.\"\"\"\n     6\u2192\n     7\u2192\n     8\u2192def get_granular_scope(method, role=None, type='r'):\n     9\u2192    \"\"\"Generate a granular scope string for a given method and role.\"\"\"\n    10\u2192    if role:\n    11\u2192        return f'{type}:{method}:{role}'\n    12\u2192    return f'{type}:{method}'\n    13...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 12,
+        "timestamp": 15.295,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now let me also check `users/models.py` briefly to confirm it contains the RuleSet database model:"
+      },
+      {
+        "index": 13,
+        "timestamp": 16.134,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Grep",
+          "input": {
+            "pattern": "class RuleSet",
+            "path": "src/backend/InvenTree/users/models.py",
+            "output_mode": "content"
+          },
+          "id": "toolu_01VQ1jsX1LYeHfNBXQXpUYyh"
+        }
+      },
+      {
+        "index": 14,
+        "timestamp": 16.398,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01VQ1jsX1LYeHfNBXQXpUYyh",
+          "content": "205:class RuleSet(models.Model):",
+          "is_error": null
+        }
+      },
+      {
+        "index": 15,
+        "timestamp": 33.959,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Here is a complete summary of where permission and access control rules are defined in this codebase:\n\n---\n\n## Permission & Access Control Rule Locations\n\nThe application uses a **role-based access control (RBAC)** system with four layers:\n\n### 1. `src/backend/InvenTree/users/ruleset.py` \u2014 **Core Ruleset Definitions**\nThis is the **primary source of truth** for RBAC rules. It defines:\n- `RuleSetEnum` \u2014 the enumerated roles: `admin`, `part`, `part_category`, `stock`, `stock_location`, `build`, `purchase_order`, `sales_order`, `return_order`\n- `RULESET_CHOICES` \u2014 human-readable labels for each role\n- `RULESET_PERMISSIONS` \u2014 the four permission types: `view`, `add`, `change`, `delete`\n- `get_ruleset_models()` \u2014 maps each role to the exact Django database models (tables) it governs (e.g., `part` role controls `part_part`, `part_bomitem`, `company_supplierpart`, etc.)\n- `get_ruleset_ignore()` \u2014 lists models exempt from permission checks\n- `RULESET_CHANGE_INHERIT` \u2014 inheritance rules (e.g., `part` change permission inherits to `part_bomitem`)\n\n### 2. `src/backend/InvenTree/users/permissions.py` \u2014 **Permission Check Logic**\nHelper functions that enforce the rules at runtime:\n- `check_user_role()` \u2014 checks if a user's group has a given `role:permission` combination\n- `check_user_permission()` \u2014 checks if a user can perform an action on a specific model (uses ruleset mappings + Django's built-in `has_perm`)\n\n### 3. `src/backend/InvenTree/InvenTree/permissions.py` \u2014 **DRF API Permission Classes**\nDjango REST Framework permission classes that integrate RBAC into API endpoints:\n- `RolePermission` \u2014 enforces role-based access on API views (maps HTTP verbs GET/POST/PUT/PATCH/DELETE \u2192 view/add/change/change/delete)\n- `RolePermissionOrReadOnly`, `StaffRolePermissionOrReadOnly` \u2014 variations allowing read-only for authenticated users\n- `IsSuperuserOrSuperScope`, `IsStaffOrReadOnlyScope`, `GlobalSettingsPermissions`, etc. \u2014 special-case permission classes\n- `InvenTreeTokenMatchesOASRequirements` \u2014 the default permission class combining role checks with OAuth2 token scope validation\n\n### 4. `src/backend/InvenTree/users/oauth2_scopes.py` \u2014 **OAuth2 Scope Definitions**\nDefines fine-grained OAuth2 scopes used when authenticating via tokens:\n- `_roles` / `_methods` \u2014 maps roles and HTTP methods to granular scope strings (e.g., `r:view:part`)\n- `DEFAULT_READ`, `DEFAULT_STAFF`, `DEFAULT_SUPERUSER` \u2014 top-level scope constants\n- `oauth2_scopes` \u2014 the complete scope registry used by the OAuth2 provider\n\n### 5. `src/backend/InvenTree/users/models.py` \u2014 **RuleSet Database Model**\nContains the `RuleSet` Django model (line 205) which persists group permissions to the database, storing `can_view`, `can_add`, `can_change`, `can_delete` boolean fields per role per group.\n\n---\n\nANSWER_FILES:\n- src/backend/InvenTree/users/ruleset.py\n- src/backend/InvenTree/users/permissions.py\n- src/backend/InvenTree/InvenTree/permissions.py\n- src/backend/InvenTree/users/oauth2_scopes.py\n- src/backend/InvenTree/users/models.py"
+      }
+    ],
+    "tool_events": [
+      {
+        "index": 0,
+        "timestamp": 4.324,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": ".concept-index.json"
+        },
+        "file_path": ".concept-index.json"
+      },
+      {
+        "index": 1,
+        "timestamp": 10.904,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/users/permissions.py"
+        },
+        "file_path": "src/backend/InvenTree/users/permissions.py"
+      },
+      {
+        "index": 2,
+        "timestamp": 11.266,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/users/ruleset.py"
+        },
+        "file_path": "src/backend/InvenTree/users/ruleset.py"
+      },
+      {
+        "index": 3,
+        "timestamp": 11.606,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/InvenTree/permissions.py"
+        },
+        "file_path": "src/backend/InvenTree/InvenTree/permissions.py"
+      },
+      {
+        "index": 4,
+        "timestamp": 11.989,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/users/oauth2_scopes.py"
+        },
+        "file_path": "src/backend/InvenTree/users/oauth2_scopes.py"
+      },
+      {
+        "index": 5,
+        "timestamp": 16.134,
+        "tool_name": "Grep",
+        "tool_input": {
+          "pattern": "class RuleSet",
+          "path": "src/backend/InvenTree/users/models.py",
+          "output_mode": "content"
+        },
+        "file_path": "src/backend/InvenTree/users/models.py"
+      }
+    ],
+    "total_turns": 7
+  },
+  "answer_files": [
+    "src/backend/InvenTree/users/ruleset.py",
+    "src/backend/InvenTree/users/permissions.py",
+    "src/backend/InvenTree/InvenTree/permissions.py",
+    "src/backend/InvenTree/users/oauth2_scopes.py",
+    "src/backend/InvenTree/users/models.py"
+  ],
+  "cost": {
+    "input_tokens": 6,
+    "output_tokens": 1688,
+    "total_cost_usd": 0.228372,
+    "wall_clock_secs": 34.02
+  },
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 21982,
+    "cache_read_input_tokens": 97508,
+    "output_tokens": 1688,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21982,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "is_error": false,
+  "error_msg": ""
+}

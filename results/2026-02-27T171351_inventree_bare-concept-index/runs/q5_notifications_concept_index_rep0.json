@@ -1,0 +1,322 @@
+{
+  "metadata": {
+    "question_id": "q5_notifications",
+    "condition": "concept_index",
+    "rep": 0,
+    "model": "claude-sonnet-4-6",
+    "timestamp": "2026-02-27T17:27:25.059942+00:00"
+  },
+  "transcript": {
+    "messages": [
+      {
+        "index": 0,
+        "timestamp": 3.22,
+        "role": "system",
+        "content_type": "text",
+        "content": {
+          "subtype": "init",
+          "data": {
+            "type": "system",
+            "subtype": "init",
+            "cwd": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree",
+            "session_id": "d7a084a0-749f-4b34-a6dc-5697e376fcb6",
+            "tools": [
+              "Task",
+              "TaskOutput",
+              "Bash",
+              "Glob",
+              "Grep",
+              "ExitPlanMode",
+              "Read",
+              "Edit",
+              "Write",
+              "NotebookEdit",
+              "WebFetch",
+              "TodoWrite",
+              "WebSearch",
+              "TaskStop",
+              "AskUserQuestion",
+              "Skill",
+              "EnterPlanMode",
+              "EnterWorktree",
+              "ToolSearch"
+            ],
+            "mcp_servers": [
+              {
+                "name": "claude.ai Gmail",
+                "status": "needs-auth"
+              },
+              {
+                "name": "claude.ai Google Calendar",
+                "status": "needs-auth"
+              }
+            ],
+            "model": "claude-sonnet-4-6",
+            "permissionMode": "bypassPermissions",
+            "slash_commands": [
+              "keybindings-help",
+              "debug",
+              "compact",
+              "context",
+              "cost",
+              "init",
+              "pr-comments",
+              "release-notes",
+              "review",
+              "security-review",
+              "extra-usage",
+              "insights"
+            ],
+            "apiKeySource": "none",
+            "claude_code_version": "2.1.52",
+            "output_style": "default",
+            "agents": [
+              "Bash",
+              "general-purpose",
+              "statusline-setup",
+              "Explore",
+              "Plan"
+            ],
+            "skills": [
+              "keybindings-help",
+              "debug"
+            ],
+            "plugins": [],
+            "uuid": "334087df-e37d-438e-8e75-852ed0911dab",
+            "fast_mode_state": "off"
+          }
+        }
+      },
+      {
+        "index": 1,
+        "timestamp": 5.496,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": ".concept-index.json"
+          },
+          "id": "toolu_01Qa2CA4Upj4eweg2xKPgQjk"
+        }
+      },
+      {
+        "index": 2,
+        "timestamp": 5.635,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01Qa2CA4Upj4eweg2xKPgQjk",
+          "content": "     1\u2192{\n     2\u2192  \"version\": 2,\n     3\u2192  \"strategy\": \"top_down\",\n     4\u2192  \"generated_at\": \"2026-02-27T00:00:00Z\",\n     5\u2192  \"concepts\": {\n     6\u2192    \"part-management\": {\n     7\u2192      \"description\": \"Parts catalog, hierarchical categories, bill of materials (BOM), part parameters, pricing, and supplier/manufacturer part links\",\n     8\u2192      \"files\": [\n     9\u2192        {\"path\": \"src/backend/InvenTree/part/models.py\", \"role\": \"model\"},\n    10\u2192        {\"path\": \"src/backend/InvenTree/part/api.py\", \"role...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 3,
+        "timestamp": 12.101,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "The concept index clearly points to the `notifications` concept. Let me read the key backend files to confirm which contains the data models vs. dispatch logic."
+      },
+      {
+        "index": 4,
+        "timestamp": 12.412,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/common/notifications.py"
+          },
+          "id": "toolu_01EmmNyNcGV9V2nDHZLyajhx"
+        }
+      },
+      {
+        "index": 5,
+        "timestamp": 12.732,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01EmmNyNcGV9V2nDHZLyajhx",
+          "content": "     1\u2192# @concept: notifications\n     2\u2192# @docs: docs/docs/plugins/builtin/part_notifications.md, docs/docs/plugins/builtin/slack_notification.md, docs/docs/plugins/mixins/mail.md\n     3\u2192# @related: common-settings, plugin-system, user-auth\n     4\u2192\n     5\u2192\"\"\"Base classes and functions for notifications.\"\"\"\n     6\u2192\n     7\u2192from dataclasses import dataclass\n     8\u2192from datetime import timedelta\n     9\u2192from typing import Optional\n    10\u2192\n    11\u2192from django.contrib.auth import get_user_model\n    12\u2192f...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 6,
+        "timestamp": 12.834,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/plugin/base/integration/NotificationMixin.py"
+          },
+          "id": "toolu_01AyPHDb31aY7axDDhmztdWT"
+        }
+      },
+      {
+        "index": 7,
+        "timestamp": 12.835,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01AyPHDb31aY7axDDhmztdWT",
+          "content": "     1\u2192# @concept: notifications\n     2\u2192# @docs: docs/docs/plugins/builtin/part_notifications.md, docs/docs/plugins/builtin/slack_notification.md, docs/docs/plugins/mixins/mail.md\n     3\u2192# @related: common-settings, plugin-system, user-auth\n     4\u2192\n     5\u2192\"\"\"Plugin mixin class for supporting third-party notification methods.\"\"\"\n     6\u2192\n     7\u2192from typing import TYPE_CHECKING\n     8\u2192\n     9\u2192from django.contrib.auth.models import User\n    10\u2192from django.db.models import Model\n    11\u2192\n    12\u2192import...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 8,
+        "timestamp": 15.591,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now let me check `common/models.py` for the `NotificationEntry` model (referenced in `notifications.py`):"
+      },
+      {
+        "index": 9,
+        "timestamp": 17.028,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Grep",
+          "input": {
+            "pattern": "class NotificationEntry|class NotificationMessage",
+            "path": "src/backend/InvenTree/common/models.py",
+            "output_mode": "content",
+            "-n": true
+          },
+          "id": "toolu_01CRjURovNCE4JbaNYQvj53p"
+        }
+      },
+      {
+        "index": 10,
+        "timestamp": 17.313,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01CRjURovNCE4JbaNYQvj53p",
+          "content": "1621:class NotificationEntry(MetaMixin):\n1658:class NotificationMessage(models.Model):",
+          "is_error": null
+        }
+      },
+      {
+        "index": 11,
+        "timestamp": 20.225,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/common/models.py",
+            "offset": 1621,
+            "limit": 80
+          },
+          "id": "toolu_01SVkf15WWMHzBEFjFHojS53"
+        }
+      },
+      {
+        "index": 12,
+        "timestamp": 20.254,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01SVkf15WWMHzBEFjFHojS53",
+          "content": "  1621\u2192class NotificationEntry(MetaMixin):\n  1622\u2192    \"\"\"A NotificationEntry records the last time a particular notification was sent out.\n  1623\u2192\n  1624\u2192    It is recorded to ensure that notifications are not sent out \"too often\" to users.\n  1625\u2192\n  1626\u2192    Attributes:\n  1627\u2192    - key: A text entry describing the notification e.g. 'part.notify_low_stock'\n  1628\u2192    - uid: An (optional) numerical ID for a particular instance\n  1629\u2192    - date: The last time this notification was sent\n  1630\u2192  ...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 13,
+        "timestamp": 38.119,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Here is a clear picture of where the notification system lives:\n\n---\n\n## Notification System: Where It's Implemented\n\n### 1. Data Models \u2014 `src/backend/InvenTree/common/models.py`\nThis file contains the two Django ORM models that store notification data:\n- **`NotificationEntry`** (line 1621): A throttle/deduplication record \u2014 stores `key`, `uid`, and a timestamp to prevent the same notification from being sent too frequently. Has class methods `check_recent()` and `notify()`.\n- **`NotificationMessage`** (line 1658): Stores actual in-app notification messages delivered to users, with generic foreign keys to both a `target_object` (what the notification is about) and a `source_object`, plus the recipient `user`, category, and message content.\n\n### 2. Dispatch Logic \u2014 `src/backend/InvenTree/common/notifications.py`\nThis is the central notification engine:\n- **`NotificationBody`** dataclass: Defines the structure (name, slug, message, template) of a notification payload.\n- **`InvenTreeNotificationBodies`**: A library of pre-defined notification bodies (e.g. `NewOrder`, `OrderCanceled`, `ItemsReceived`).\n- **`trigger_notification()`** (line 91): The main dispatch function. It:\n  1. Guards against data-import/rebuild modes.\n  2. Resolves target users from user/group/owner inputs.\n  3. Filters for active users with the right view permissions.\n  4. Iterates over every registered `NOTIFICATION` plugin and calls `plugin.send_notification(...)`.\n  5. Calls `NotificationEntry.notify()` to log that the notification was sent.\n\n### 3. Plugin Extension Point \u2014 `src/backend/InvenTree/plugin/base/integration/NotificationMixin.py`\nDefines `NotificationMixin`, the base class that third-party plugins implement to register as a delivery channel (e.g., email, Slack, webhooks). The mixin exposes `filter_targets()` and `send_notification()` hooks called by `trigger_notification()`.\n\n---\n\nANSWER_FILES:\n- src/backend/InvenTree/common/models.py\n- src/backend/InvenTree/common/notifications.py\n- src/backend/InvenTree/plugin/base/integration/NotificationMixin.py"
+      }
+    ],
+    "tool_events": [
+      {
+        "index": 0,
+        "timestamp": 5.496,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": ".concept-index.json"
+        },
+        "file_path": ".concept-index.json"
+      },
+      {
+        "index": 1,
+        "timestamp": 12.412,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/common/notifications.py"
+        },
+        "file_path": "src/backend/InvenTree/common/notifications.py"
+      },
+      {
+        "index": 2,
+        "timestamp": 12.834,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/plugin/base/integration/NotificationMixin.py"
+        },
+        "file_path": "src/backend/InvenTree/plugin/base/integration/NotificationMixin.py"
+      },
+      {
+        "index": 3,
+        "timestamp": 17.028,
+        "tool_name": "Grep",
+        "tool_input": {
+          "pattern": "class NotificationEntry|class NotificationMessage",
+          "path": "src/backend/InvenTree/common/models.py",
+          "output_mode": "content",
+          "-n": true
+        },
+        "file_path": "src/backend/InvenTree/common/models.py"
+      },
+      {
+        "index": 4,
+        "timestamp": 20.225,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/common/models.py",
+          "offset": 1621,
+          "limit": 80
+        },
+        "file_path": "src/backend/InvenTree/common/models.py"
+      }
+    ],
+    "total_turns": 6
+  },
+  "answer_files": [
+    "src/backend/InvenTree/common/models.py",
+    "src/backend/InvenTree/common/notifications.py",
+    "src/backend/InvenTree/plugin/base/integration/NotificationMixin.py"
+  ],
+  "cost": {
+    "input_tokens": 7,
+    "output_tokens": 1808,
+    "total_cost_usd": 0.194267,
+    "wall_clock_secs": 38.16
+  },
+  "usage": {
+    "input_tokens": 7,
+    "cache_creation_input_tokens": 14368,
+    "cache_read_input_tokens": 118464,
+    "output_tokens": 1808,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14368,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "is_error": false,
+  "error_msg": ""
+}

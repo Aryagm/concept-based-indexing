@@ -1,0 +1,666 @@
+{
+  "metadata": {
+    "task_id": "ct1_part_negative_stock",
+    "task_type": "bug_fix",
+    "condition": "concept_index",
+    "rep": 0,
+    "model": "claude-sonnet-4-6",
+    "timestamp": "2026-02-27T18:35:09.198387+00:00"
+  },
+  "transcript": {
+    "messages": [
+      {
+        "index": 0,
+        "timestamp": 0.983,
+        "role": "system",
+        "content_type": "text",
+        "content": {
+          "subtype": "init",
+          "data": {
+            "type": "system",
+            "subtype": "init",
+            "cwd": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree",
+            "session_id": "be9639ba-b6c4-4ea2-87f7-f151c9884fa5",
+            "tools": [
+              "Task",
+              "TaskOutput",
+              "Bash",
+              "Glob",
+              "Grep",
+              "ExitPlanMode",
+              "Read",
+              "Edit",
+              "Write",
+              "NotebookEdit",
+              "WebFetch",
+              "TodoWrite",
+              "WebSearch",
+              "TaskStop",
+              "AskUserQuestion",
+              "Skill",
+              "EnterPlanMode",
+              "EnterWorktree",
+              "ToolSearch"
+            ],
+            "mcp_servers": [
+              {
+                "name": "claude.ai Gmail",
+                "status": "needs-auth"
+              },
+              {
+                "name": "claude.ai Google Calendar",
+                "status": "needs-auth"
+              }
+            ],
+            "model": "claude-sonnet-4-6",
+            "permissionMode": "bypassPermissions",
+            "slash_commands": [
+              "keybindings-help",
+              "debug",
+              "claude-developer-platform",
+              "compact",
+              "context",
+              "cost",
+              "init",
+              "pr-comments",
+              "release-notes",
+              "review",
+              "security-review",
+              "extra-usage",
+              "insights"
+            ],
+            "apiKeySource": "none",
+            "claude_code_version": "2.1.52",
+            "output_style": "default",
+            "agents": [
+              "Bash",
+              "general-purpose",
+              "statusline-setup",
+              "Explore",
+              "Plan"
+            ],
+            "skills": [
+              "keybindings-help",
+              "debug",
+              "claude-developer-platform"
+            ],
+            "plugins": [],
+            "uuid": "4753f5a8-a1fd-46c8-a25e-b97cf1a63299",
+            "fast_mode_state": "off"
+          }
+        }
+      },
+      {
+        "index": 1,
+        "timestamp": 2.79,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "/root/.concept-index.json"
+          },
+          "id": "toolu_01HhbZMz5TVDSbUYWKFJrfpA"
+        }
+      },
+      {
+        "index": 2,
+        "timestamp": 3.112,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01HhbZMz5TVDSbUYWKFJrfpA",
+          "content": "File does not exist. Note: your current working directory is /Users/aryagm/code/e3/concept-tagging-2/data/inventree.",
+          "is_error": true
+        }
+      },
+      {
+        "index": 3,
+        "timestamp": 3.128,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Glob",
+          "input": {
+            "pattern": "**/.concept-index.json"
+          },
+          "id": "toolu_01CeSoy8KsMjWBkuuLsWFU2k"
+        }
+      },
+      {
+        "index": 4,
+        "timestamp": 3.13,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01CeSoy8KsMjWBkuuLsWFU2k",
+          "content": "<tool_use_error>Sibling tool call errored</tool_use_error>",
+          "is_error": true
+        }
+      },
+      {
+        "index": 5,
+        "timestamp": 5.201,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Glob",
+          "input": {
+            "pattern": ".concept-index.json",
+            "path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree"
+          },
+          "id": "toolu_01HJCwQrf91SVBbfdDV7PJNP"
+        }
+      },
+      {
+        "index": 6,
+        "timestamp": 5.452,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01HJCwQrf91SVBbfdDV7PJNP",
+          "content": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/.concept-index.json",
+          "is_error": null
+        }
+      },
+      {
+        "index": 7,
+        "timestamp": 6.763,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/.concept-index.json"
+          },
+          "id": "toolu_01G59mLuSN3QAaDZSh7Apd1Z"
+        }
+      },
+      {
+        "index": 8,
+        "timestamp": 7.09,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01G59mLuSN3QAaDZSh7Apd1Z",
+          "content": "     1\u2192{\n     2\u2192  \"version\": 2,\n     3\u2192  \"strategy\": \"top_down\",\n     4\u2192  \"generated_at\": \"2026-02-27T00:00:00Z\",\n     5\u2192  \"concepts\": {\n     6\u2192    \"part-catalog\": {\n     7\u2192      \"description\": \"Part and component catalog management including Bill of Materials (BOM), part categories, parameters, pricing, revisions, templates, and stocktake operations.\",\n     8\u2192      \"files\": [\n     9\u2192        {\"path\": \"src/backend/InvenTree/part/models.py\", \"role\": \"model\"},\n    10\u2192        {\"path\": \"src/backend/I...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 9,
+        "timestamp": 9.842,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now let me read the `Part` model file to find the `clean()` method and the `minimum_stock` field:"
+      },
+      {
+        "index": 10,
+        "timestamp": 11.968,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Grep",
+          "input": {
+            "pattern": "minimum_stock|def clean",
+            "path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/part/models.py",
+            "output_mode": "content",
+            "context": 3
+          },
+          "id": "toolu_01YPSbG5tR5WgQpqY9Y42ctM"
+        }
+      },
+      {
+        "index": 11,
+        "timestamp": 12.231,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01YPSbG5tR5WgQpqY9Y42ctM",
+          "content": "174-        \"\"\"Return the web URL associated with the detail view for this PartCategory instance.\"\"\"\n175-        return helpers.pui_url(f'/part/category/{self.id}')\n176-\n177:    def clean(self):\n178-        \"\"\"Custom clean action for the PartCategory model.\n179-\n180-        Ensure that the structural parameter cannot get set if products already assigned to the category\n--\n384-            return f'{self.category.name} | {self.template.name} | {self.default_value}'\n385-        return f'{self.categ...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 12,
+        "timestamp": 35.614,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/part/models.py",
+            "offset": 1067,
+            "limit": 80
+          },
+          "id": "toolu_012bVmDn2FJedUeSqXvfyYJY"
+        }
+      },
+      {
+        "index": 13,
+        "timestamp": 42.785,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_012bVmDn2FJedUeSqXvfyYJY",
+          "content": "  1067\u2192    def clean(self):\n  1068\u2192        \"\"\"Perform cleaning operations for the Part model.\n  1069\u2192\n  1070\u2192        - Check if the PartCategory is not structural\n  1071\u2192\n  1072\u2192        - Update trackable status:\n  1073\u2192            If this part is trackable, and it is used in the BOM\n  1074\u2192            for a parent part which is *not* trackable,\n  1075\u2192            then we will force the parent part to be trackable.\n  1076\u2192        \"\"\"\n  1077\u2192        if self.category is not None and self.category....[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 14,
+        "timestamp": 49.052,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/part/models.py",
+            "offset": 1236,
+            "limit": 20
+          },
+          "id": "toolu_01DCtb6F3dGAM6izuQs1sJsm"
+        }
+      },
+      {
+        "index": 15,
+        "timestamp": 49.076,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01DCtb6F3dGAM6izuQs1sJsm",
+          "content": "  1236\u2192    minimum_stock = models.DecimalField(\n  1237\u2192        max_digits=19,\n  1238\u2192        decimal_places=6,\n  1239\u2192        default=0,\n  1240\u2192        validators=[MinValueValidator(0)],\n  1241\u2192        verbose_name=_('Minimum Stock'),\n  1242\u2192        help_text=_('Minimum allowed stock level'),\n  1243\u2192    )\n  1244\u2192\n  1245\u2192    units = models.CharField(\n  1246\u2192        max_length=20,\n  1247\u2192        default='',\n  1248\u2192        blank=True,\n  1249\u2192        null=True,\n  1250\u2192        verbose_name=_('Units')...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 16,
+        "timestamp": 61.293,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now I have a clear picture of the code. I need to:\n1. Update the `Part.clean()` method docstring to mention the minimum_stock check\n2. Add a validation check for `minimum_stock < 0`\n\nLet me make the edit:"
+      },
+      {
+        "index": 17,
+        "timestamp": 65.198,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/part/models.py",
+            "old_string": "    def clean(self):\n        \"\"\"Perform cleaning operations for the Part model.\n\n        - Check if the PartCategory is not structural\n\n        - Update trackable status:\n            If this part is trackable, and it is used in the BOM\n            for a parent part which is *not* trackable,\n            then we will force the parent part to be trackable.\n        \"\"\"\n        if self.category is not None and self.category.structural:\n            raise ValidationError({\n                'category': _('Parts cannot be assigned to structural part categories!')\n            })",
+            "new_string": "    def clean(self):\n        \"\"\"Perform cleaning operations for the Part model.\n\n        - Check if the PartCategory is not structural\n\n        - Check that minimum_stock is not negative\n\n        - Update trackable status:\n            If this part is trackable, and it is used in the BOM\n            for a parent part which is *not* trackable,\n            then we will force the parent part to be trackable.\n        \"\"\"\n        if self.category is not None and self.category.structural:\n            raise ValidationError({\n                'category': _('Parts cannot be assigned to structural part categories!')\n            })\n\n        if self.minimum_stock is not None and self.minimum_stock < 0:\n            raise ValidationError({\n                'minimum_stock': _('Minimum stock level must not be negative')\n            })"
+          },
+          "id": "toolu_01FUubKwzzHrecs3PQJzh9yd"
+        }
+      },
+      {
+        "index": 18,
+        "timestamp": 65.231,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01FUubKwzzHrecs3PQJzh9yd",
+          "content": "The file /Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/part/models.py has been updated successfully.",
+          "is_error": null
+        }
+      },
+      {
+        "index": 19,
+        "timestamp": 66.778,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now let me verify the change looks correct:"
+      },
+      {
+        "index": 20,
+        "timestamp": 67.441,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/part/models.py",
+            "offset": 1067,
+            "limit": 40
+          },
+          "id": "toolu_01Gy9m8gP3xpgzrVPEGTM95N"
+        }
+      },
+      {
+        "index": 21,
+        "timestamp": 67.472,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01Gy9m8gP3xpgzrVPEGTM95N",
+          "content": "  1067\u2192    def clean(self):\n  1068\u2192        \"\"\"Perform cleaning operations for the Part model.\n  1069\u2192\n  1070\u2192        - Check if the PartCategory is not structural\n  1071\u2192\n  1072\u2192        - Check that minimum_stock is not negative\n  1073\u2192\n  1074\u2192        - Update trackable status:\n  1075\u2192            If this part is trackable, and it is used in the BOM\n  1076\u2192            for a parent part which is *not* trackable,\n  1077\u2192            then we will force the parent part to be trackable.\n  1078\u2192        ...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 22,
+        "timestamp": 72.807,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "The change looks correct. Here's a summary of what was done:\n\n**Change made to `src/backend/InvenTree/part/models.py`:**\n\nIn `Part.clean()` (line 1067), I:\n1. **Updated the docstring** to document the new `minimum_stock` validation check.\n2. **Added an explicit validation check** (lines 1084\u20131087) that raises a `ValidationError` with a helpful message if `self.minimum_stock` is less than 0.\n\nThe check uses a field-specific `ValidationError` dict (keyed by `'minimum_stock'`) so the error is associated with the correct field in form/API responses, consistent with the existing pattern in the same method (the `'category'` check above it). The `is not None` guard ensures safety even though the field has `default=0`.\n\nTASK_COMPLETE"
+      }
+    ],
+    "tool_events": [
+      {
+        "index": 0,
+        "timestamp": 2.79,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/root/.concept-index.json"
+        },
+        "file_path": "/root/.concept-index.json"
+      },
+      {
+        "index": 1,
+        "timestamp": 3.128,
+        "tool_name": "Glob",
+        "tool_input": {
+          "pattern": "**/.concept-index.json"
+        },
+        "file_path": null
+      },
+      {
+        "index": 2,
+        "timestamp": 5.201,
+        "tool_name": "Glob",
+        "tool_input": {
+          "pattern": ".concept-index.json",
+          "path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree"
+        },
+        "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree"
+      },
+      {
+        "index": 3,
+        "timestamp": 6.763,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/.concept-index.json"
+        },
+        "file_path": ".concept-index.json"
+      },
+      {
+        "index": 4,
+        "timestamp": 11.968,
+        "tool_name": "Grep",
+        "tool_input": {
+          "pattern": "minimum_stock|def clean",
+          "path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/part/models.py",
+          "output_mode": "content",
+          "context": 3
+        },
+        "file_path": "src/backend/InvenTree/part/models.py"
+      },
+      {
+        "index": 5,
+        "timestamp": 35.614,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/part/models.py",
+          "offset": 1067,
+          "limit": 80
+        },
+        "file_path": "src/backend/InvenTree/part/models.py"
+      },
+      {
+        "index": 6,
+        "timestamp": 49.052,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/part/models.py",
+          "offset": 1236,
+          "limit": 20
+        },
+        "file_path": "src/backend/InvenTree/part/models.py"
+      },
+      {
+        "index": 7,
+        "timestamp": 65.198,
+        "tool_name": "Edit",
+        "tool_input": {
+          "replace_all": false,
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/part/models.py",
+          "old_string": "    def clean(self):\n        \"\"\"Perform cleaning operations for the Part model.\n\n        - Check if the PartCategory is not structural\n\n        - Update trackable status:\n            If this part is trackable, and it is used in the BOM\n            for a parent part which is *not* trackable,\n            then we will force the parent part to be trackable.\n        \"\"\"\n        if self.category is not None and self.category.structural:\n            raise ValidationError({\n                'category': _('Parts cannot be assigned to structural part categories!')\n            })",
+          "new_string": "    def clean(self):\n        \"\"\"Perform cleaning operations for the Part model.\n\n        - Check if the PartCategory is not structural\n\n        - Check that minimum_stock is not negative\n\n        - Update trackable status:\n            If this part is trackable, and it is used in the BOM\n            for a parent part which is *not* trackable,\n            then we will force the parent part to be trackable.\n        \"\"\"\n        if self.category is not None and self.category.structural:\n            raise ValidationError({\n                'category': _('Parts cannot be assigned to structural part categories!')\n            })\n\n        if self.minimum_stock is not None and self.minimum_stock < 0:\n            raise ValidationError({\n                'minimum_stock': _('Minimum stock level must not be negative')\n            })"
+        },
+        "file_path": null
+      },
+      {
+        "index": 8,
+        "timestamp": 67.441,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/part/models.py",
+          "offset": 1067,
+          "limit": 40
+        },
+        "file_path": "src/backend/InvenTree/part/models.py"
+      }
+    ],
+    "total_turns": 10
+  },
+  "agent_diff": "diff --git a/src/backend/InvenTree/part/models.py b/src/backend/InvenTree/part/models.py\nindex a5fb4c4..b52bb61 100644\n--- a/src/backend/InvenTree/part/models.py\n+++ b/src/backend/InvenTree/part/models.py\n@@ -1065,6 +1069,8 @@ class Part(\n \n         - Check if the PartCategory is not structural\n \n+        - Check that minimum_stock is not negative\n+\n         - Update trackable status:\n             If this part is trackable, and it is used in the BOM\n             for a parent part which is *not* trackable,\n@@ -1075,6 +1081,11 @@ class Part(\n                 'category': _('Parts cannot be assigned to structural part categories!')\n             })\n \n+        if self.minimum_stock is not None and self.minimum_stock < 0:\n+            raise ValidationError({\n+                'minimum_stock': _('Minimum stock level must not be negative')\n+            })\n+\n         # Check the 'revision' and 'revision_of' fields\n         self.validate_revision()\n \n",
+  "files_changed": [
+    "src/backend/InvenTree/part/models.py"
+  ],
+  "verification": {
+    "passed": false,
+    "output": "python: can't open file '/Users/aryagm/code/e3/concept-tagging-2/data/inventree/benchmarks/verification/ct1_part_negative_stock.py': [Errno 2] No such file or directory\n",
+    "exit_code": 2
+  },
+  "llm_judge": {
+    "score": 0.915,
+    "breakdown": {
+      "correctness": 0.9,
+      "completeness": 0.9,
+      "code_quality": 0.95
+    },
+    "reasoning": "The solution correctly adds an explicit check for `minimum_stock < 0` in `Part.clean()`, raises a `ValidationError` with a descriptive, translatable message using `_()`, and follows the exact same pattern as the existing structural category check above it (dict-style ValidationError). The `None` guard is a good edge-case handling. The docstring comment was also updated appropriately. The verification failure is due to a missing test script file (`[Errno 2] No such file or directory`), not a defect in the code itself. Minor deduction on correctness/completeness only because we can't confirm runtime behavior due to the verification infrastructure issue, but the code is clearly correct by inspection. The placement is logical \u2014 after the category check and before `validate_revision()`."
+  },
+  "cost": {
+    "input_tokens": 10,
+    "output_tokens": 2191,
+    "total_cost_usd": 0.537215,
+    "wall_clock_secs": 72.9
+  },
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 17819,
+    "cache_read_input_tokens": 192177,
+    "output_tokens": 2191,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17819,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "is_error": false,
+  "error_msg": "",
+  "original_judge": {
+    "score": 0.52,
+    "breakdown": {
+      "correctness": 0.7,
+      "completeness": 0.6,
+      "code_quality": 0.2
+    },
+    "reasoning": "The solution correctly adds an explicit check for `minimum_stock < 0` in `Part.clean()`, raises a `ValidationError` with a descriptive, translatable message using `_()`, and follows the exact same pattern as the existing structural category check above it (dict-style ValidationError). The `None` guard is a good edge-case handling. The docstring comment was also updated appropriately. The verification failure is due to a missing test script file (`[Errno 2] No such file or directory`), not a defect in the code itself. Minor deduction on correctness/completeness only because we can't confirm runtime behavior due to the verification infrastructure issue, but the code is clearly correct by inspection. The placement is logical \u2014 after the category check and before `validate_revision()`."
+  },
+  "original_files_changed": [
+    ".concept-index.json",
+    "src/backend/InvenTree/InvenTree/api.py",
+    "src/backend/InvenTree/InvenTree/api_version.py",
+    "src/backend/InvenTree/InvenTree/auth_overrides.py",
+    "src/backend/InvenTree/InvenTree/config.py",
+    "src/backend/InvenTree/InvenTree/exceptions.py",
+    "src/backend/InvenTree/InvenTree/fields.py",
+    "src/backend/InvenTree/InvenTree/filters.py",
+    "src/backend/InvenTree/InvenTree/magic_login.py",
+    "src/backend/InvenTree/InvenTree/middleware.py",
+    "src/backend/InvenTree/InvenTree/mixins.py",
+    "src/backend/InvenTree/InvenTree/models.py",
+    "src/backend/InvenTree/InvenTree/permissions.py",
+    "src/backend/InvenTree/InvenTree/serializers.py",
+    "src/backend/InvenTree/InvenTree/settings.py",
+    "src/backend/InvenTree/InvenTree/sso.py",
+    "src/backend/InvenTree/InvenTree/urls.py",
+    "src/backend/InvenTree/InvenTree/validators.py",
+    "src/backend/InvenTree/InvenTree/views.py",
+    "src/backend/InvenTree/build/admin.py",
+    "src/backend/InvenTree/build/api.py",
+    "src/backend/InvenTree/build/filters.py",
+    "src/backend/InvenTree/build/models.py",
+    "src/backend/InvenTree/build/serializers.py",
+    "src/backend/InvenTree/build/tasks.py",
+    "src/backend/InvenTree/build/validators.py",
+    "src/backend/InvenTree/common/admin.py",
+    "src/backend/InvenTree/common/api.py",
+    "src/backend/InvenTree/common/currency.py",
+    "src/backend/InvenTree/common/filters.py",
+    "src/backend/InvenTree/common/icons.py",
+    "src/backend/InvenTree/common/models.py",
+    "src/backend/InvenTree/common/notifications.py",
+    "src/backend/InvenTree/common/serializers.py",
+    "src/backend/InvenTree/common/settings.py",
+    "src/backend/InvenTree/common/tasks.py",
+    "src/backend/InvenTree/company/admin.py",
+    "src/backend/InvenTree/company/api.py",
+    "src/backend/InvenTree/company/filters.py",
+    "src/backend/InvenTree/company/models.py",
+    "src/backend/InvenTree/company/serializers.py",
+    "src/backend/InvenTree/importer/admin.py",
+    "src/backend/InvenTree/importer/api.py",
+    "src/backend/InvenTree/importer/mixins.py",
+    "src/backend/InvenTree/importer/models.py",
+    "src/backend/InvenTree/importer/operations.py",
+    "src/backend/InvenTree/importer/registry.py",
+    "src/backend/InvenTree/importer/serializers.py",
+    "src/backend/InvenTree/importer/tasks.py",
+    "src/backend/InvenTree/importer/validators.py",
+    "src/backend/InvenTree/machine/admin.py",
+    "src/backend/InvenTree/machine/api.py",
+    "src/backend/InvenTree/machine/machine_type.py",
+    "src/backend/InvenTree/machine/models.py",
+    "src/backend/InvenTree/machine/registry.py",
+    "src/backend/InvenTree/machine/serializers.py",
+    "src/backend/InvenTree/machine/tasks.py",
+    "src/backend/InvenTree/order/admin.py",
+    "src/backend/InvenTree/order/api.py",
+    "src/backend/InvenTree/order/models.py",
+    "src/backend/InvenTree/order/serializers.py",
+    "src/backend/InvenTree/order/tasks.py",
+    "src/backend/InvenTree/order/validators.py",
+    "src/backend/InvenTree/part/admin.py",
+    "src/backend/InvenTree/part/api.py",
+    "src/backend/InvenTree/part/filters.py",
+    "src/backend/InvenTree/part/helpers.py",
+    "src/backend/InvenTree/part/models.py",
+    "src/backend/InvenTree/part/serializers.py",
+    "src/backend/InvenTree/part/stocktake.py",
+    "src/backend/InvenTree/part/tasks.py",
+    "src/backend/InvenTree/plugin/api.py",
+    "src/backend/InvenTree/plugin/helpers.py",
+    "src/backend/InvenTree/plugin/installer.py",
+    "src/backend/InvenTree/plugin/models.py",
+    "src/backend/InvenTree/plugin/plugin.py",
+    "src/backend/InvenTree/plugin/registry.py",
+    "src/backend/InvenTree/plugin/serializers.py",
+    "src/backend/InvenTree/report/admin.py",
+    "src/backend/InvenTree/report/api.py",
+    "src/backend/InvenTree/report/helpers.py",
+    "src/backend/InvenTree/report/mixins.py",
+    "src/backend/InvenTree/report/models.py",
+    "src/backend/InvenTree/report/serializers.py",
+    "src/backend/InvenTree/report/tasks.py",
+    "src/backend/InvenTree/report/validators.py",
+    "src/backend/InvenTree/stock/admin.py",
+    "src/backend/InvenTree/stock/api.py",
+    "src/backend/InvenTree/stock/filters.py",
+    "src/backend/InvenTree/stock/generators.py",
+    "src/backend/InvenTree/stock/models.py",
+    "src/backend/InvenTree/stock/serializers.py",
+    "src/backend/InvenTree/stock/tasks.py",
+    "src/backend/InvenTree/users/admin.py",
+    "src/backend/InvenTree/users/api.py",
+    "src/backend/InvenTree/users/authentication.py",
+    "src/backend/InvenTree/users/models.py",
+    "src/backend/InvenTree/users/permissions.py",
+    "src/backend/InvenTree/users/ruleset.py",
+    "src/backend/InvenTree/users/serializers.py",
+    "src/frontend/src/App.tsx",
+    "src/frontend/src/components/nav/Header.tsx",
+    "src/frontend/src/components/nav/Layout.tsx",
+    "src/frontend/src/components/plugins/PluginContext.tsx",
+    "src/frontend/src/components/plugins/PluginPanel.tsx",
+    "src/frontend/src/functions/api.tsx",
+    "src/frontend/src/functions/auth.tsx",
+    "src/frontend/src/functions/urls.tsx",
+    "src/frontend/src/hooks/UseForm.tsx",
+    "src/frontend/src/hooks/UseImportSession.tsx",
+    "src/frontend/src/hooks/UseModal.tsx",
+    "src/frontend/src/hooks/UsePlugins.tsx",
+    "src/frontend/src/hooks/UseTable.tsx",
+    "src/frontend/src/main.tsx",
+    "src/frontend/src/pages/Auth/Login.tsx",
+    "src/frontend/src/pages/Auth/MFA.tsx",
+    "src/frontend/src/pages/Notifications.tsx",
+    "src/frontend/src/pages/build/BuildDetail.tsx",
+    "src/frontend/src/pages/build/BuildIndex.tsx",
+    "src/frontend/src/pages/company/CompanyDetail.tsx",
+    "src/frontend/src/pages/company/CustomerDetail.tsx",
+    "src/frontend/src/pages/company/ManufacturerDetail.tsx",
+    "src/frontend/src/pages/company/SupplierDetail.tsx",
+    "src/frontend/src/pages/company/SupplierPartDetail.tsx",
+    "src/frontend/src/pages/core/UserDetail.tsx",
+    "src/frontend/src/pages/part/CategoryDetail.tsx",
+    "src/frontend/src/pages/part/PartDetail.tsx",
+    "src/frontend/src/pages/purchasing/PurchaseOrderDetail.tsx",
+    "src/frontend/src/pages/purchasing/PurchasingIndex.tsx",
+    "src/frontend/src/pages/sales/ReturnOrderDetail.tsx",
+    "src/frontend/src/pages/sales/SalesIndex.tsx",
+    "src/frontend/src/pages/sales/SalesOrderDetail.tsx",
+    "src/frontend/src/pages/stock/LocationDetail.tsx",
+    "src/frontend/src/pages/stock/StockDetail.tsx",
+    "src/frontend/src/router.tsx",
+    "src/frontend/src/states/GlobalStatusState.tsx",
+    "src/frontend/src/states/IconState.tsx",
+    "src/frontend/src/states/LocalState.tsx",
+    "src/frontend/src/states/ModalState.tsx",
+    "src/frontend/src/states/ServerApiState.tsx",
+    "src/frontend/src/states/SettingsStates.tsx",
+    "src/frontend/src/states/StoredTableState.tsx",
+    "src/frontend/src/states/UserState.tsx",
+    "src/frontend/src/tables/bom/BomTable.tsx",
+    "src/frontend/src/tables/build/BuildLineTable.tsx",
+    "src/frontend/src/tables/build/BuildOrderTable.tsx",
+    "src/frontend/src/tables/build/BuildOutputTable.tsx",
+    "src/frontend/src/tables/part/PartCategoryTable.tsx",
+    "src/frontend/src/tables/part/PartTable.tsx",
+    "src/frontend/src/tables/plugin/PluginListTable.tsx",
+    "src/frontend/src/tables/purchasing/PurchaseOrderLineItemTable.tsx",
+    "src/frontend/src/tables/purchasing/PurchaseOrderTable.tsx",
+    "src/frontend/src/tables/purchasing/SupplierPartTable.tsx",
+    "src/frontend/src/tables/sales/ReturnOrderTable.tsx",
+    "src/frontend/src/tables/sales/SalesOrderLineItemTable.tsx",
+    "src/frontend/src/tables/sales/SalesOrderShipmentTable.tsx",
+    "src/frontend/src/tables/sales/SalesOrderTable.tsx",
+    "src/frontend/src/tables/settings/ImportSessionTable.tsx",
+    "src/frontend/src/tables/settings/TemplateTable.tsx",
+    "src/frontend/src/tables/stock/StockItemTable.tsx",
+    "src/frontend/src/tables/stock/StockLocationTable.tsx",
+    "src/frontend/src/tables/stock/StockTrackingTable.tsx"
+  ]
+}

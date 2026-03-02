@@ -1,0 +1,519 @@
+{
+  "version": 2,
+  "strategy": "top_down",
+  "generated_at": "2026-02-27T00:00:00Z",
+  "concepts": {
+    "part-catalog": {
+      "description": "Part and component catalog management including Bill of Materials (BOM), part categories, parameters, pricing, revisions, templates, and stocktake operations.",
+      "files": [
+        {"path": "src/backend/InvenTree/part/models.py", "role": "model"},
+        {"path": "src/backend/InvenTree/part/api.py", "role": "api"},
+        {"path": "src/backend/InvenTree/part/serializers.py", "role": "serializer"},
+        {"path": "src/backend/InvenTree/part/admin.py", "role": "admin"},
+        {"path": "src/backend/InvenTree/part/filters.py", "role": "filter"},
+        {"path": "src/backend/InvenTree/part/tasks.py", "role": "tasks"},
+        {"path": "src/backend/InvenTree/part/helpers.py", "role": "helper"},
+        {"path": "src/frontend/src/pages/part/PartDetail.tsx", "role": "page"},
+        {"path": "src/frontend/src/pages/part/CategoryDetail.tsx", "role": "page"},
+        {"path": "src/frontend/src/tables/part/PartTable.tsx", "role": "table"},
+        {"path": "src/frontend/src/tables/part/PartCategoryTable.tsx", "role": "table"},
+        {"path": "src/frontend/src/tables/bom/BomTable.tsx", "role": "table"}
+      ],
+      "docs": [
+        "docs/docs/part/index.md",
+        "docs/docs/manufacturing/bom.md"
+      ],
+      "related": ["stock-inventory", "build-manufacturing", "company", "reports"]
+    },
+
+    "stock-inventory": {
+      "description": "Stock location and inventory item management including stock movements, adjustments, transfers, serialization, expiry tracking, and stocktake.",
+      "files": [
+        {"path": "src/backend/InvenTree/stock/models.py", "role": "model"},
+        {"path": "src/backend/InvenTree/stock/api.py", "role": "api"},
+        {"path": "src/backend/InvenTree/stock/serializers.py", "role": "serializer"},
+        {"path": "src/backend/InvenTree/stock/admin.py", "role": "admin"},
+        {"path": "src/backend/InvenTree/stock/filters.py", "role": "filter"},
+        {"path": "src/backend/InvenTree/stock/tasks.py", "role": "tasks"},
+        {"path": "src/backend/InvenTree/stock/generators.py", "role": "utility"},
+        {"path": "src/backend/InvenTree/part/stocktake.py", "role": "utility"},
+        {"path": "src/frontend/src/pages/stock/StockDetail.tsx", "role": "page"},
+        {"path": "src/frontend/src/pages/stock/LocationDetail.tsx", "role": "page"},
+        {"path": "src/frontend/src/tables/stock/StockItemTable.tsx", "role": "table"},
+        {"path": "src/frontend/src/tables/stock/StockLocationTable.tsx", "role": "table"},
+        {"path": "src/frontend/src/tables/stock/StockTrackingTable.tsx", "role": "table"}
+      ],
+      "docs": [
+        "docs/docs/stock/index.md",
+        "docs/docs/stock/tracking.md",
+        "docs/docs/stock/adjust.md"
+      ],
+      "related": ["part-catalog", "build-manufacturing", "purchasing", "sales"]
+    },
+
+    "build-manufacturing": {
+      "description": "Build order and manufacturing assembly management including work orders, build outputs, stock allocations, and BOM consumption tracking.",
+      "files": [
+        {"path": "src/backend/InvenTree/build/models.py", "role": "model"},
+        {"path": "src/backend/InvenTree/build/api.py", "role": "api"},
+        {"path": "src/backend/InvenTree/build/serializers.py", "role": "serializer"},
+        {"path": "src/backend/InvenTree/build/admin.py", "role": "admin"},
+        {"path": "src/backend/InvenTree/build/filters.py", "role": "filter"},
+        {"path": "src/backend/InvenTree/build/tasks.py", "role": "tasks"},
+        {"path": "src/backend/InvenTree/build/validators.py", "role": "validator"},
+        {"path": "src/frontend/src/pages/build/BuildDetail.tsx", "role": "page"},
+        {"path": "src/frontend/src/pages/build/BuildIndex.tsx", "role": "page"},
+        {"path": "src/frontend/src/tables/build/BuildOrderTable.tsx", "role": "table"},
+        {"path": "src/frontend/src/tables/build/BuildLineTable.tsx", "role": "table"},
+        {"path": "src/frontend/src/tables/build/BuildOutputTable.tsx", "role": "table"}
+      ],
+      "docs": [
+        "docs/docs/manufacturing/build.md",
+        "docs/docs/manufacturing/index.md",
+        "docs/docs/manufacturing/allocate.md"
+      ],
+      "related": ["part-catalog", "stock-inventory", "reports"]
+    },
+
+    "purchasing": {
+      "description": "Purchase order management including supplier parts, supplier pricing, order lines, goods receiving, and manufacturer part tracking.",
+      "files": [
+        {"path": "src/backend/InvenTree/order/models.py", "role": "model"},
+        {"path": "src/backend/InvenTree/order/api.py", "role": "api"},
+        {"path": "src/backend/InvenTree/order/serializers.py", "role": "serializer"},
+        {"path": "src/backend/InvenTree/order/admin.py", "role": "admin"},
+        {"path": "src/backend/InvenTree/order/validators.py", "role": "validator"},
+        {"path": "src/backend/InvenTree/order/tasks.py", "role": "tasks"},
+        {"path": "src/frontend/src/pages/purchasing/PurchaseOrderDetail.tsx", "role": "page"},
+        {"path": "src/frontend/src/pages/purchasing/PurchasingIndex.tsx", "role": "page"},
+        {"path": "src/frontend/src/tables/purchasing/PurchaseOrderTable.tsx", "role": "table"},
+        {"path": "src/frontend/src/tables/purchasing/PurchaseOrderLineItemTable.tsx", "role": "table"},
+        {"path": "src/frontend/src/tables/purchasing/SupplierPartTable.tsx", "role": "table"}
+      ],
+      "docs": [
+        "docs/docs/purchasing/purchase_order.md",
+        "docs/docs/purchasing/index.md",
+        "docs/docs/purchasing/supplier.md"
+      ],
+      "related": ["company", "stock-inventory", "part-catalog", "sales"]
+    },
+
+    "sales": {
+      "description": "Sales order management including customer orders, shipments, sales allocations, and return (RMA) orders.",
+      "files": [
+        {"path": "src/backend/InvenTree/order/models.py", "role": "model"},
+        {"path": "src/backend/InvenTree/order/api.py", "role": "api"},
+        {"path": "src/backend/InvenTree/order/serializers.py", "role": "serializer"},
+        {"path": "src/backend/InvenTree/order/admin.py", "role": "admin"},
+        {"path": "src/frontend/src/pages/sales/SalesOrderDetail.tsx", "role": "page"},
+        {"path": "src/frontend/src/pages/sales/SalesIndex.tsx", "role": "page"},
+        {"path": "src/frontend/src/pages/sales/ReturnOrderDetail.tsx", "role": "page"},
+        {"path": "src/frontend/src/tables/sales/SalesOrderTable.tsx", "role": "table"},
+        {"path": "src/frontend/src/tables/sales/SalesOrderLineItemTable.tsx", "role": "table"},
+        {"path": "src/frontend/src/tables/sales/ReturnOrderTable.tsx", "role": "table"},
+        {"path": "src/frontend/src/tables/sales/SalesOrderShipmentTable.tsx", "role": "table"}
+      ],
+      "docs": [
+        "docs/docs/sales/sales_order.md",
+        "docs/docs/sales/return_order.md",
+        "docs/docs/sales/index.md"
+      ],
+      "related": ["company", "stock-inventory", "part-catalog", "purchasing"]
+    },
+
+    "company": {
+      "description": "Company management for suppliers, manufacturers, and customers including contact details, addresses, and associated parts and price breaks.",
+      "files": [
+        {"path": "src/backend/InvenTree/company/models.py", "role": "model"},
+        {"path": "src/backend/InvenTree/company/api.py", "role": "api"},
+        {"path": "src/backend/InvenTree/company/serializers.py", "role": "serializer"},
+        {"path": "src/backend/InvenTree/company/admin.py", "role": "admin"},
+        {"path": "src/backend/InvenTree/company/filters.py", "role": "filter"},
+        {"path": "src/frontend/src/pages/company/CompanyDetail.tsx", "role": "page"},
+        {"path": "src/frontend/src/pages/company/SupplierDetail.tsx", "role": "page"},
+        {"path": "src/frontend/src/pages/company/CustomerDetail.tsx", "role": "page"},
+        {"path": "src/frontend/src/pages/company/ManufacturerDetail.tsx", "role": "page"},
+        {"path": "src/frontend/src/pages/company/SupplierPartDetail.tsx", "role": "page"}
+      ],
+      "docs": [
+        "docs/docs/purchasing/supplier.md",
+        "docs/docs/purchasing/manufacturer.md",
+        "docs/docs/sales/customer.md"
+      ],
+      "related": ["purchasing", "sales", "part-catalog"]
+    },
+
+    "users-auth": {
+      "description": "User account management, role-based access control, authentication backends including SSO (OAuth2/SAML) and MFA, API tokens, and permission rulesets.",
+      "files": [
+        {"path": "src/backend/InvenTree/users/models.py", "role": "model"},
+        {"path": "src/backend/InvenTree/users/api.py", "role": "api"},
+        {"path": "src/backend/InvenTree/users/serializers.py", "role": "serializer"},
+        {"path": "src/backend/InvenTree/users/admin.py", "role": "admin"},
+        {"path": "src/backend/InvenTree/users/authentication.py", "role": "auth"},
+        {"path": "src/backend/InvenTree/users/permissions.py", "role": "permissions"},
+        {"path": "src/backend/InvenTree/users/ruleset.py", "role": "ruleset"},
+        {"path": "src/backend/InvenTree/InvenTree/auth_overrides.py", "role": "auth"},
+        {"path": "src/backend/InvenTree/InvenTree/sso.py", "role": "sso"},
+        {"path": "src/backend/InvenTree/InvenTree/magic_login.py", "role": "magic-login"},
+        {"path": "src/frontend/src/pages/Auth/Login.tsx", "role": "page"},
+        {"path": "src/frontend/src/pages/Auth/MFA.tsx", "role": "page"},
+        {"path": "src/frontend/src/pages/core/UserDetail.tsx", "role": "page"},
+        {"path": "src/frontend/src/states/UserState.tsx", "role": "state"},
+        {"path": "src/frontend/src/functions/auth.tsx", "role": "utility"}
+      ],
+      "docs": [
+        "docs/docs/settings/permissions.md",
+        "docs/docs/settings/SSO.md",
+        "docs/docs/settings/MFA.md",
+        "docs/docs/settings/user.md"
+      ],
+      "related": ["api-core", "settings", "common-shared"]
+    },
+
+    "plugins": {
+      "description": "Plugin and extension system for adding custom functionality, third-party integrations, event hooks, custom UI panels, and barcode scanning to InvenTree.",
+      "files": [
+        {"path": "src/backend/InvenTree/plugin/models.py", "role": "model"},
+        {"path": "src/backend/InvenTree/plugin/api.py", "role": "api"},
+        {"path": "src/backend/InvenTree/plugin/serializers.py", "role": "serializer"},
+        {"path": "src/backend/InvenTree/plugin/plugin.py", "role": "base"},
+        {"path": "src/backend/InvenTree/plugin/registry.py", "role": "registry"},
+        {"path": "src/backend/InvenTree/plugin/helpers.py", "role": "helpers"},
+        {"path": "src/backend/InvenTree/plugin/installer.py", "role": "installer"},
+        {"path": "src/frontend/src/components/plugins/PluginPanel.tsx", "role": "component"},
+        {"path": "src/frontend/src/components/plugins/PluginContext.tsx", "role": "component"},
+        {"path": "src/frontend/src/hooks/UsePlugins.tsx", "role": "hook"},
+        {"path": "src/frontend/src/tables/plugin/PluginListTable.tsx", "role": "table"}
+      ],
+      "docs": [
+        "docs/docs/plugins/index.md",
+        "docs/docs/plugins/develop.md",
+        "docs/docs/plugins/install.md",
+        "docs/docs/plugins/frontend.md"
+      ],
+      "related": ["api-core", "settings", "machine", "frontend-core"]
+    },
+
+    "reports": {
+      "description": "Report and label template generation using Weasyprint and Django templates, including context variables, barcode embedding, and the template editor.",
+      "files": [
+        {"path": "src/backend/InvenTree/report/models.py", "role": "model"},
+        {"path": "src/backend/InvenTree/report/api.py", "role": "api"},
+        {"path": "src/backend/InvenTree/report/serializers.py", "role": "serializer"},
+        {"path": "src/backend/InvenTree/report/admin.py", "role": "admin"},
+        {"path": "src/backend/InvenTree/report/helpers.py", "role": "helpers"},
+        {"path": "src/backend/InvenTree/report/mixins.py", "role": "mixins"},
+        {"path": "src/backend/InvenTree/report/validators.py", "role": "validators"},
+        {"path": "src/backend/InvenTree/report/tasks.py", "role": "tasks"},
+        {"path": "src/frontend/src/tables/settings/TemplateTable.tsx", "role": "table"}
+      ],
+      "docs": [
+        "docs/docs/report/index.md",
+        "docs/docs/report/report.md",
+        "docs/docs/report/labels.md",
+        "docs/docs/report/template_editor.md",
+        "docs/docs/report/context_variables.md"
+      ],
+      "related": ["part-catalog", "stock-inventory", "build-manufacturing", "purchasing", "sales", "plugins"]
+    },
+
+    "common-shared": {
+      "description": "Shared models and utilities including attachments, notes, custom states, notifications, icons, currency exchange, and cross-model tags used across all apps.",
+      "files": [
+        {"path": "src/backend/InvenTree/common/models.py", "role": "model"},
+        {"path": "src/backend/InvenTree/common/api.py", "role": "api"},
+        {"path": "src/backend/InvenTree/common/serializers.py", "role": "serializer"},
+        {"path": "src/backend/InvenTree/common/admin.py", "role": "admin"},
+        {"path": "src/backend/InvenTree/common/notifications.py", "role": "notifications"},
+        {"path": "src/backend/InvenTree/common/icons.py", "role": "icons"},
+        {"path": "src/backend/InvenTree/common/currency.py", "role": "currency"},
+        {"path": "src/backend/InvenTree/common/filters.py", "role": "filter"},
+        {"path": "src/backend/InvenTree/common/tasks.py", "role": "tasks"},
+        {"path": "src/frontend/src/states/GlobalStatusState.tsx", "role": "state"},
+        {"path": "src/frontend/src/states/IconState.tsx", "role": "state"},
+        {"path": "src/frontend/src/pages/Notifications.tsx", "role": "page"}
+      ],
+      "docs": [],
+      "related": ["settings", "api-core", "frontend-core"]
+    },
+
+    "settings": {
+      "description": "System and user settings management including global configuration, user preferences, custom states/units, currency configuration, and the Django project settings.",
+      "files": [
+        {"path": "src/backend/InvenTree/InvenTree/settings.py", "role": "config"},
+        {"path": "src/backend/InvenTree/InvenTree/config.py", "role": "config"},
+        {"path": "src/backend/InvenTree/common/settings.py", "role": "app-settings"},
+        {"path": "src/frontend/src/states/SettingsStates.tsx", "role": "state"}
+      ],
+      "docs": [
+        "docs/docs/settings/global.md",
+        "docs/docs/settings/user.md",
+        "docs/docs/settings/admin.md"
+      ],
+      "related": ["users-auth", "common-shared", "api-core"]
+    },
+
+    "importer": {
+      "description": "Data import functionality for bulk importing parts, stock, companies, and other data from CSV and other structured file formats via a session-based workflow.",
+      "files": [
+        {"path": "src/backend/InvenTree/importer/models.py", "role": "model"},
+        {"path": "src/backend/InvenTree/importer/api.py", "role": "api"},
+        {"path": "src/backend/InvenTree/importer/serializers.py", "role": "serializer"},
+        {"path": "src/backend/InvenTree/importer/admin.py", "role": "admin"},
+        {"path": "src/backend/InvenTree/importer/mixins.py", "role": "mixins"},
+        {"path": "src/backend/InvenTree/importer/registry.py", "role": "registry"},
+        {"path": "src/backend/InvenTree/importer/validators.py", "role": "validators"},
+        {"path": "src/backend/InvenTree/importer/operations.py", "role": "operations"},
+        {"path": "src/backend/InvenTree/importer/tasks.py", "role": "tasks"},
+        {"path": "src/frontend/src/hooks/UseImportSession.tsx", "role": "hook"},
+        {"path": "src/frontend/src/tables/settings/ImportSessionTable.tsx", "role": "table"}
+      ],
+      "docs": [
+        "docs/docs/settings/import.md"
+      ],
+      "related": ["part-catalog", "stock-inventory", "common-shared"]
+    },
+
+    "machine": {
+      "description": "Machine integration system for connecting physical machines (label printers, barcode scanners, etc.) to InvenTree via a plugin-based driver architecture.",
+      "files": [
+        {"path": "src/backend/InvenTree/machine/models.py", "role": "model"},
+        {"path": "src/backend/InvenTree/machine/api.py", "role": "api"},
+        {"path": "src/backend/InvenTree/machine/serializers.py", "role": "serializer"},
+        {"path": "src/backend/InvenTree/machine/admin.py", "role": "admin"},
+        {"path": "src/backend/InvenTree/machine/registry.py", "role": "registry"},
+        {"path": "src/backend/InvenTree/machine/machine_type.py", "role": "base"},
+        {"path": "src/backend/InvenTree/machine/tasks.py", "role": "tasks"}
+      ],
+      "docs": [
+        "docs/docs/plugins/machines"
+      ],
+      "related": ["plugins", "reports"]
+    },
+
+    "api-core": {
+      "description": "Core Django/DRF API infrastructure including URL routing, middleware, permissions framework, custom model fields, base serializers, API versioning, and management commands.",
+      "files": [
+        {"path": "src/backend/InvenTree/InvenTree/api.py", "role": "api"},
+        {"path": "src/backend/InvenTree/InvenTree/models.py", "role": "model"},
+        {"path": "src/backend/InvenTree/InvenTree/serializers.py", "role": "serializer"},
+        {"path": "src/backend/InvenTree/InvenTree/urls.py", "role": "routing"},
+        {"path": "src/backend/InvenTree/InvenTree/views.py", "role": "views"},
+        {"path": "src/backend/InvenTree/InvenTree/middleware.py", "role": "middleware"},
+        {"path": "src/backend/InvenTree/InvenTree/permissions.py", "role": "permissions"},
+        {"path": "src/backend/InvenTree/InvenTree/filters.py", "role": "filter"},
+        {"path": "src/backend/InvenTree/InvenTree/mixins.py", "role": "mixins"},
+        {"path": "src/backend/InvenTree/InvenTree/fields.py", "role": "fields"},
+        {"path": "src/backend/InvenTree/InvenTree/validators.py", "role": "validators"},
+        {"path": "src/backend/InvenTree/InvenTree/exceptions.py", "role": "exceptions"},
+        {"path": "src/backend/InvenTree/InvenTree/api_version.py", "role": "versioning"},
+        {"path": "src/backend/manage.py", "role": "management"}
+      ],
+      "docs": [
+        "docs/docs/api/index.md"
+      ],
+      "related": ["users-auth", "common-shared", "settings", "plugins"]
+    },
+
+    "frontend-core": {
+      "description": "React frontend infrastructure including the application entry point, client-side routing, Zustand state stores, API client utilities, and core layout/navigation components.",
+      "files": [
+        {"path": "src/frontend/src/main.tsx", "role": "entry"},
+        {"path": "src/frontend/src/App.tsx", "role": "root"},
+        {"path": "src/frontend/src/router.tsx", "role": "routing"},
+        {"path": "src/frontend/src/states/ServerApiState.tsx", "role": "state"},
+        {"path": "src/frontend/src/states/LocalState.tsx", "role": "state"},
+        {"path": "src/frontend/src/states/ModalState.tsx", "role": "state"},
+        {"path": "src/frontend/src/states/StoredTableState.tsx", "role": "state"},
+        {"path": "src/frontend/src/functions/api.tsx", "role": "utility"},
+        {"path": "src/frontend/src/functions/urls.tsx", "role": "utility"},
+        {"path": "src/frontend/src/hooks/UseTable.tsx", "role": "hook"},
+        {"path": "src/frontend/src/hooks/UseForm.tsx", "role": "hook"},
+        {"path": "src/frontend/src/hooks/UseModal.tsx", "role": "hook"},
+        {"path": "src/frontend/src/components/nav/Layout.tsx", "role": "component"},
+        {"path": "src/frontend/src/components/nav/Header.tsx", "role": "component"}
+      ],
+      "docs": [],
+      "related": ["users-auth", "settings", "common-shared", "plugins"]
+    }
+  },
+
+  "file_index": {
+    "src/backend/InvenTree/part/models.py": ["part-catalog"],
+    "src/backend/InvenTree/part/api.py": ["part-catalog"],
+    "src/backend/InvenTree/part/serializers.py": ["part-catalog"],
+    "src/backend/InvenTree/part/admin.py": ["part-catalog"],
+    "src/backend/InvenTree/part/filters.py": ["part-catalog"],
+    "src/backend/InvenTree/part/tasks.py": ["part-catalog"],
+    "src/backend/InvenTree/part/helpers.py": ["part-catalog"],
+    "src/backend/InvenTree/part/stocktake.py": ["stock-inventory"],
+    "src/frontend/src/pages/part/PartDetail.tsx": ["part-catalog"],
+    "src/frontend/src/pages/part/CategoryDetail.tsx": ["part-catalog"],
+    "src/frontend/src/tables/part/PartTable.tsx": ["part-catalog"],
+    "src/frontend/src/tables/part/PartCategoryTable.tsx": ["part-catalog"],
+    "src/frontend/src/tables/bom/BomTable.tsx": ["part-catalog"],
+
+    "src/backend/InvenTree/stock/models.py": ["stock-inventory"],
+    "src/backend/InvenTree/stock/api.py": ["stock-inventory"],
+    "src/backend/InvenTree/stock/serializers.py": ["stock-inventory"],
+    "src/backend/InvenTree/stock/admin.py": ["stock-inventory"],
+    "src/backend/InvenTree/stock/filters.py": ["stock-inventory"],
+    "src/backend/InvenTree/stock/tasks.py": ["stock-inventory"],
+    "src/backend/InvenTree/stock/generators.py": ["stock-inventory"],
+    "src/frontend/src/pages/stock/StockDetail.tsx": ["stock-inventory"],
+    "src/frontend/src/pages/stock/LocationDetail.tsx": ["stock-inventory"],
+    "src/frontend/src/tables/stock/StockItemTable.tsx": ["stock-inventory"],
+    "src/frontend/src/tables/stock/StockLocationTable.tsx": ["stock-inventory"],
+    "src/frontend/src/tables/stock/StockTrackingTable.tsx": ["stock-inventory"],
+
+    "src/backend/InvenTree/build/models.py": ["build-manufacturing"],
+    "src/backend/InvenTree/build/api.py": ["build-manufacturing"],
+    "src/backend/InvenTree/build/serializers.py": ["build-manufacturing"],
+    "src/backend/InvenTree/build/admin.py": ["build-manufacturing"],
+    "src/backend/InvenTree/build/filters.py": ["build-manufacturing"],
+    "src/backend/InvenTree/build/tasks.py": ["build-manufacturing"],
+    "src/backend/InvenTree/build/validators.py": ["build-manufacturing"],
+    "src/frontend/src/pages/build/BuildDetail.tsx": ["build-manufacturing"],
+    "src/frontend/src/pages/build/BuildIndex.tsx": ["build-manufacturing"],
+    "src/frontend/src/tables/build/BuildOrderTable.tsx": ["build-manufacturing"],
+    "src/frontend/src/tables/build/BuildLineTable.tsx": ["build-manufacturing"],
+    "src/frontend/src/tables/build/BuildOutputTable.tsx": ["build-manufacturing"],
+
+    "src/backend/InvenTree/order/models.py": ["purchasing", "sales"],
+    "src/backend/InvenTree/order/api.py": ["purchasing", "sales"],
+    "src/backend/InvenTree/order/serializers.py": ["purchasing", "sales"],
+    "src/backend/InvenTree/order/admin.py": ["purchasing", "sales"],
+    "src/backend/InvenTree/order/validators.py": ["purchasing"],
+    "src/backend/InvenTree/order/tasks.py": ["purchasing"],
+    "src/frontend/src/pages/purchasing/PurchaseOrderDetail.tsx": ["purchasing"],
+    "src/frontend/src/pages/purchasing/PurchasingIndex.tsx": ["purchasing"],
+    "src/frontend/src/tables/purchasing/PurchaseOrderTable.tsx": ["purchasing"],
+    "src/frontend/src/tables/purchasing/PurchaseOrderLineItemTable.tsx": ["purchasing"],
+    "src/frontend/src/tables/purchasing/SupplierPartTable.tsx": ["purchasing"],
+    "src/frontend/src/pages/sales/SalesOrderDetail.tsx": ["sales"],
+    "src/frontend/src/pages/sales/SalesIndex.tsx": ["sales"],
+    "src/frontend/src/pages/sales/ReturnOrderDetail.tsx": ["sales"],
+    "src/frontend/src/tables/sales/SalesOrderTable.tsx": ["sales"],
+    "src/frontend/src/tables/sales/SalesOrderLineItemTable.tsx": ["sales"],
+    "src/frontend/src/tables/sales/ReturnOrderTable.tsx": ["sales"],
+    "src/frontend/src/tables/sales/SalesOrderShipmentTable.tsx": ["sales"],
+
+    "src/backend/InvenTree/company/models.py": ["company"],
+    "src/backend/InvenTree/company/api.py": ["company"],
+    "src/backend/InvenTree/company/serializers.py": ["company"],
+    "src/backend/InvenTree/company/admin.py": ["company"],
+    "src/backend/InvenTree/company/filters.py": ["company"],
+    "src/frontend/src/pages/company/CompanyDetail.tsx": ["company"],
+    "src/frontend/src/pages/company/SupplierDetail.tsx": ["company"],
+    "src/frontend/src/pages/company/CustomerDetail.tsx": ["company"],
+    "src/frontend/src/pages/company/ManufacturerDetail.tsx": ["company"],
+    "src/frontend/src/pages/company/SupplierPartDetail.tsx": ["company"],
+
+    "src/backend/InvenTree/users/models.py": ["users-auth"],
+    "src/backend/InvenTree/users/api.py": ["users-auth"],
+    "src/backend/InvenTree/users/serializers.py": ["users-auth"],
+    "src/backend/InvenTree/users/admin.py": ["users-auth"],
+    "src/backend/InvenTree/users/authentication.py": ["users-auth"],
+    "src/backend/InvenTree/users/permissions.py": ["users-auth"],
+    "src/backend/InvenTree/users/ruleset.py": ["users-auth"],
+    "src/backend/InvenTree/InvenTree/auth_overrides.py": ["users-auth"],
+    "src/backend/InvenTree/InvenTree/sso.py": ["users-auth"],
+    "src/backend/InvenTree/InvenTree/magic_login.py": ["users-auth"],
+    "src/frontend/src/pages/Auth/Login.tsx": ["users-auth"],
+    "src/frontend/src/pages/Auth/MFA.tsx": ["users-auth"],
+    "src/frontend/src/pages/core/UserDetail.tsx": ["users-auth"],
+    "src/frontend/src/states/UserState.tsx": ["users-auth"],
+    "src/frontend/src/functions/auth.tsx": ["users-auth"],
+
+    "src/backend/InvenTree/plugin/models.py": ["plugins"],
+    "src/backend/InvenTree/plugin/api.py": ["plugins"],
+    "src/backend/InvenTree/plugin/serializers.py": ["plugins"],
+    "src/backend/InvenTree/plugin/plugin.py": ["plugins"],
+    "src/backend/InvenTree/plugin/registry.py": ["plugins"],
+    "src/backend/InvenTree/plugin/helpers.py": ["plugins"],
+    "src/backend/InvenTree/plugin/installer.py": ["plugins"],
+    "src/frontend/src/components/plugins/PluginPanel.tsx": ["plugins"],
+    "src/frontend/src/components/plugins/PluginContext.tsx": ["plugins"],
+    "src/frontend/src/hooks/UsePlugins.tsx": ["plugins"],
+    "src/frontend/src/tables/plugin/PluginListTable.tsx": ["plugins"],
+
+    "src/backend/InvenTree/report/models.py": ["reports"],
+    "src/backend/InvenTree/report/api.py": ["reports"],
+    "src/backend/InvenTree/report/serializers.py": ["reports"],
+    "src/backend/InvenTree/report/admin.py": ["reports"],
+    "src/backend/InvenTree/report/helpers.py": ["reports"],
+    "src/backend/InvenTree/report/mixins.py": ["reports"],
+    "src/backend/InvenTree/report/validators.py": ["reports"],
+    "src/backend/InvenTree/report/tasks.py": ["reports"],
+    "src/frontend/src/tables/settings/TemplateTable.tsx": ["reports"],
+
+    "src/backend/InvenTree/common/models.py": ["common-shared"],
+    "src/backend/InvenTree/common/api.py": ["common-shared"],
+    "src/backend/InvenTree/common/serializers.py": ["common-shared"],
+    "src/backend/InvenTree/common/admin.py": ["common-shared"],
+    "src/backend/InvenTree/common/notifications.py": ["common-shared"],
+    "src/backend/InvenTree/common/icons.py": ["common-shared"],
+    "src/backend/InvenTree/common/currency.py": ["common-shared"],
+    "src/backend/InvenTree/common/filters.py": ["common-shared"],
+    "src/backend/InvenTree/common/tasks.py": ["common-shared"],
+    "src/frontend/src/states/GlobalStatusState.tsx": ["common-shared"],
+    "src/frontend/src/states/IconState.tsx": ["common-shared"],
+    "src/frontend/src/pages/Notifications.tsx": ["common-shared"],
+
+    "src/backend/InvenTree/InvenTree/settings.py": ["settings"],
+    "src/backend/InvenTree/InvenTree/config.py": ["settings"],
+    "src/backend/InvenTree/common/settings.py": ["settings"],
+    "src/frontend/src/states/SettingsStates.tsx": ["settings"],
+
+    "src/backend/InvenTree/importer/models.py": ["importer"],
+    "src/backend/InvenTree/importer/api.py": ["importer"],
+    "src/backend/InvenTree/importer/serializers.py": ["importer"],
+    "src/backend/InvenTree/importer/admin.py": ["importer"],
+    "src/backend/InvenTree/importer/mixins.py": ["importer"],
+    "src/backend/InvenTree/importer/registry.py": ["importer"],
+    "src/backend/InvenTree/importer/validators.py": ["importer"],
+    "src/backend/InvenTree/importer/operations.py": ["importer"],
+    "src/backend/InvenTree/importer/tasks.py": ["importer"],
+    "src/frontend/src/hooks/UseImportSession.tsx": ["importer"],
+    "src/frontend/src/tables/settings/ImportSessionTable.tsx": ["importer"],
+
+    "src/backend/InvenTree/machine/models.py": ["machine"],
+    "src/backend/InvenTree/machine/api.py": ["machine"],
+    "src/backend/InvenTree/machine/serializers.py": ["machine"],
+    "src/backend/InvenTree/machine/admin.py": ["machine"],
+    "src/backend/InvenTree/machine/registry.py": ["machine"],
+    "src/backend/InvenTree/machine/machine_type.py": ["machine"],
+    "src/backend/InvenTree/machine/tasks.py": ["machine"],
+
+    "src/backend/InvenTree/InvenTree/api.py": ["api-core"],
+    "src/backend/InvenTree/InvenTree/models.py": ["api-core"],
+    "src/backend/InvenTree/InvenTree/serializers.py": ["api-core"],
+    "src/backend/InvenTree/InvenTree/urls.py": ["api-core"],
+    "src/backend/InvenTree/InvenTree/views.py": ["api-core"],
+    "src/backend/InvenTree/InvenTree/middleware.py": ["api-core"],
+    "src/backend/InvenTree/InvenTree/permissions.py": ["api-core"],
+    "src/backend/InvenTree/InvenTree/filters.py": ["api-core"],
+    "src/backend/InvenTree/InvenTree/mixins.py": ["api-core"],
+    "src/backend/InvenTree/InvenTree/fields.py": ["api-core"],
+    "src/backend/InvenTree/InvenTree/validators.py": ["api-core"],
+    "src/backend/InvenTree/InvenTree/exceptions.py": ["api-core"],
+    "src/backend/InvenTree/InvenTree/api_version.py": ["api-core"],
+    "src/backend/manage.py": ["api-core"],
+
+    "src/frontend/src/main.tsx": ["frontend-core"],
+    "src/frontend/src/App.tsx": ["frontend-core"],
+    "src/frontend/src/router.tsx": ["frontend-core"],
+    "src/frontend/src/states/ServerApiState.tsx": ["frontend-core"],
+    "src/frontend/src/states/LocalState.tsx": ["frontend-core"],
+    "src/frontend/src/states/ModalState.tsx": ["frontend-core"],
+    "src/frontend/src/states/StoredTableState.tsx": ["frontend-core"],
+    "src/frontend/src/functions/api.tsx": ["frontend-core"],
+    "src/frontend/src/functions/urls.tsx": ["frontend-core"],
+    "src/frontend/src/hooks/UseTable.tsx": ["frontend-core"],
+    "src/frontend/src/hooks/UseForm.tsx": ["frontend-core"],
+    "src/frontend/src/hooks/UseModal.tsx": ["frontend-core"],
+    "src/frontend/src/components/nav/Layout.tsx": ["frontend-core"],
+    "src/frontend/src/components/nav/Header.tsx": ["frontend-core"]
+  }
+}

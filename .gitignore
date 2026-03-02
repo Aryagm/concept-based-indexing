@@ -1,0 +1,16 @@
+# Data (large repo clones used as test subjects)
+data/inventree/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Environment
+.env
+
+# Generated
+article.pdf
+
+# OS
+.DS_Store

@@ -1,0 +1,189 @@
+repo:
+  url: https://github.com/inventree/InvenTree.git
+  ref: null  # pin to a commit/tag for reproducibility, or null for latest
+
+questions:
+  - id: q1_part_model
+    text: "Where is the Part model class defined, including its fields and methods?"
+    target_files:
+      - src/backend/InvenTree/part/models.py
+
+  - id: q2_part_api
+    text: >-
+      Which files handle the Part REST API — both the endpoint definitions
+      and the data serialization?
+    target_files:
+      - src/backend/InvenTree/part/api.py
+      - src/backend/InvenTree/part/serializers.py
+
+  - id: q3_stock_tracking
+    text: >-
+      Where is the StockItem model that tracks individual inventory items,
+      their quantities, and locations?
+    target_files:
+      - src/backend/InvenTree/stock/models.py
+
+  - id: q4_permissions
+    text: "Where are the permission and access control rules defined for the application?"
+    target_files:
+      - src/backend/InvenTree/InvenTree/permissions.py
+      - src/backend/InvenTree/users/permissions.py
+
+  - id: q5_notifications
+    text: >-
+      Where is the notification system implemented — the data models for
+      storing notifications and the logic for dispatching them?
+    target_files:
+      - src/backend/InvenTree/common/models.py
+      - src/backend/InvenTree/common/notifications.py
+
+  - id: q6_report_labels
+    text: >-
+      Where are label and report template definitions stored and the
+      API endpoints that generate them?
+    target_files:
+      - src/backend/InvenTree/report/models.py
+      - src/backend/InvenTree/report/api.py
+
+  - id: q7_frontend_part
+    text: >-
+      Where is the React component that renders the detailed view of a
+      single part, and the table component for parametric part data?
+    target_files:
+      - src/frontend/src/pages/part/PartDetail.tsx
+      - src/frontend/src/tables/part/ParametricPartTable.tsx
+
+  - id: q8_plugin_system
+    text: >-
+      Where is the plugin system architecture — the plugin data model,
+      the registry that manages loaded plugins, and the plugin API endpoints?
+    target_files:
+      - src/backend/InvenTree/plugin/models.py
+      - src/backend/InvenTree/plugin/registry.py
+      - src/backend/InvenTree/plugin/api.py
+
+code_tasks:
+  # --- Bug Fixes ---
+  - id: ct1_part_negative_stock
+    type: bug_fix
+    text: >-
+      Users report they can set negative minimum stock levels for parts
+      through the API. While the frontend form catches this, the backend
+      model validation doesn't enforce it, so direct API calls bypass the
+      check. Fix the server-side validation.
+    hint_files:
+      - src/backend/InvenTree/part/models.py
+    verification:
+      command: python benchmarks/verification/ct1_part_negative_stock.py
+      timeout_secs: 30
+    scoring_rubric: >-
+      Full marks if: (1) Part.clean() has an explicit check for minimum_stock < 0,
+      (2) raises ValidationError with descriptive message, (3) check is before
+      super().clean() or in a logical position. Partial credit for adding validation
+      elsewhere (e.g. save method, form validation).
+    max_files_changed: 3
+
+  - id: ct2_stock_purchase_price
+    type: bug_fix
+    text: >-
+      When receiving items against a purchase order, staff can enter a
+      negative purchase price per unit. This goes through to the database
+      and corrupts inventory valuations. Add backend validation to prevent
+      negative purchase prices on stock items.
+    hint_files:
+      - src/backend/InvenTree/stock/models.py
+    verification:
+      command: python benchmarks/verification/ct2_stock_purchase_price.py
+      timeout_secs: 30
+    scoring_rubric: >-
+      Full marks if: (1) StockItem.clean() has an explicit check for
+      purchase_price < 0, (2) raises ValidationError with a descriptive
+      message, (3) handles the None case (purchase_price is optional).
+      Partial credit for adding validation in save() instead of clean().
+    max_files_changed: 3
+
+  # --- Features ---
+  - id: ct3_part_api_filter
+    type: feature
+    text: >-
+      Product managers need to filter the parts list API by minimum stock
+      level — for example, finding all parts where minimum_stock is at
+      least 10. Add range filtering (exact match, greater-than-or-equal,
+      less-than-or-equal) to the parts list endpoint. Follow the existing
+      filter patterns used elsewhere in the API.
+    hint_files:
+      - src/backend/InvenTree/part/api.py
+    verification:
+      command: python benchmarks/verification/ct3_part_api_filter.py
+      timeout_secs: 30
+    scoring_rubric: >-
+      Full marks if: (1) PartFilter has minimum_stock filter(s) added,
+      (2) supports range queries (gte/lte), (3) follows existing filter
+      patterns in the file. Partial credit for adding just an exact match filter.
+    max_files_changed: 3
+
+  - id: ct4_stock_days_since
+    type: feature
+    text: >-
+      Warehouse managers want to see how long it's been since each stock
+      item's last inventory count. Add a computed field to the stock item
+      API response showing the number of days since the last stocktake,
+      or null if no stocktake has been performed.
+    hint_files:
+      - src/backend/InvenTree/stock/serializers.py
+      - src/backend/InvenTree/stock/models.py
+    verification:
+      command: python benchmarks/verification/ct4_stock_days_since.py
+      timeout_secs: 30
+    scoring_rubric: >-
+      Full marks if: (1) days_since_stocktake is a SerializerMethodField,
+      (2) get_days_since_stocktake computes days from stocktake_date to now,
+      (3) returns None/null if stocktake_date is null, (4) field added to
+      Meta.fields. Partial credit for adding as model property instead.
+    max_files_changed: 3
+
+  # --- Cross-cutting ---
+  - id: ct5_low_stock_notification
+    type: feature
+    text: >-
+      When a stock item's quantity changes such that the total stock for
+      its parent part drops below the part's minimum_stock level, the
+      system should notify users who have starred that part. Use the
+      existing notification infrastructure — don't build a new
+      notification system.
+    hint_files:
+      - src/backend/InvenTree/stock/models.py
+      - src/backend/InvenTree/part/models.py
+      - src/backend/InvenTree/common/notifications.py
+    verification:
+      command: python benchmarks/verification/ct5_low_stock_notification.py
+      timeout_secs: 30
+    scoring_rubric: >-
+      Full marks if: (1) stock quantity changes trigger a check against
+      minimum_stock, (2) uses trigger_notification() from the existing
+      notification system, (3) targets users who starred the part via
+      PartStar, (4) implemented as signal, method override, or similar.
+      Partial credit for implementing notification without star-based targeting.
+    max_files_changed: 5
+
+  - id: ct6_part_active_builds
+    type: feature
+    text: >-
+      The parts list API should include a boolean field indicating whether
+      each part has any active build orders (pending or in-production).
+      This will let the frontend show a 'currently being built' indicator
+      on part listings. Add this to the existing parts API response.
+    hint_files:
+      - src/backend/InvenTree/part/serializers.py
+      - src/backend/InvenTree/part/filters.py
+      - src/backend/InvenTree/build/models.py
+      - src/backend/InvenTree/part/api.py
+    verification:
+      command: python benchmarks/verification/ct6_part_active_builds.py
+      timeout_secs: 30
+    scoring_rubric: >-
+      Full marks if: (1) annotation or subquery checks for active builds
+      (pending/in-production status), (2) field exposed in PartSerializer,
+      (3) wired into API response. Partial credit for adding field without
+      proper annotation (e.g. N+1 query approach).
+    max_files_changed: 5

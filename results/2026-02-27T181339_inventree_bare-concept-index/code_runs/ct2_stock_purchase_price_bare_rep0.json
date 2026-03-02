@@ -1,0 +1,639 @@
+{
+  "metadata": {
+    "task_id": "ct2_stock_purchase_price",
+    "task_type": "bug_fix",
+    "condition": "bare",
+    "rep": 0,
+    "model": "claude-sonnet-4-6",
+    "timestamp": "2026-02-27T18:31:24.502601+00:00"
+  },
+  "transcript": {
+    "messages": [
+      {
+        "index": 0,
+        "timestamp": 1.031,
+        "role": "system",
+        "content_type": "text",
+        "content": {
+          "subtype": "init",
+          "data": {
+            "type": "system",
+            "subtype": "init",
+            "cwd": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree",
+            "session_id": "4de80430-2727-46bc-a4e6-c3d87cce543a",
+            "tools": [
+              "Task",
+              "TaskOutput",
+              "Bash",
+              "Glob",
+              "Grep",
+              "ExitPlanMode",
+              "Read",
+              "Edit",
+              "Write",
+              "NotebookEdit",
+              "WebFetch",
+              "TodoWrite",
+              "WebSearch",
+              "TaskStop",
+              "AskUserQuestion",
+              "Skill",
+              "EnterPlanMode",
+              "EnterWorktree",
+              "ToolSearch"
+            ],
+            "mcp_servers": [
+              {
+                "name": "claude.ai Gmail",
+                "status": "needs-auth"
+              },
+              {
+                "name": "claude.ai Google Calendar",
+                "status": "needs-auth"
+              }
+            ],
+            "model": "claude-sonnet-4-6",
+            "permissionMode": "bypassPermissions",
+            "slash_commands": [
+              "keybindings-help",
+              "debug",
+              "claude-developer-platform",
+              "compact",
+              "context",
+              "cost",
+              "init",
+              "pr-comments",
+              "release-notes",
+              "review",
+              "security-review",
+              "extra-usage",
+              "insights"
+            ],
+            "apiKeySource": "none",
+            "claude_code_version": "2.1.52",
+            "output_style": "default",
+            "agents": [
+              "Bash",
+              "general-purpose",
+              "statusline-setup",
+              "Explore",
+              "Plan"
+            ],
+            "skills": [
+              "keybindings-help",
+              "debug",
+              "claude-developer-platform"
+            ],
+            "plugins": [],
+            "uuid": "70609504-fd85-45ed-89d4-dcd5ede8df1f",
+            "fast_mode_state": "off"
+          }
+        }
+      },
+      {
+        "index": 1,
+        "timestamp": 3.286,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Grep",
+          "input": {
+            "pattern": "def clean",
+            "path": "src/backend/InvenTree/stock/models.py",
+            "output_mode": "content",
+            "context": 5
+          },
+          "id": "toolu_012s8hNWSdasVWXxvdTTEAAT"
+        }
+      },
+      {
+        "index": 2,
+        "timestamp": 3.559,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_012s8hNWSdasVWXxvdTTEAAT",
+          "content": "283-            # So, no ownership checks to perform!\n284-            return True\n285-\n286-        return owner.is_user_allowed(user, include_group=True)\n287-\n288:    def clean(self):\n289-        \"\"\"Custom clean action for the StockLocation model.\n290-\n291-        Ensure stock location can't be made structural if stock items already located to them\n292-        \"\"\"\n293-        if self.pk and self.structural and self.stock_item_count(False) > 0:\n--\n891-            except Exception:\n892-           ...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 3,
+        "timestamp": 5.472,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/stock/models.py",
+            "offset": 896,
+            "limit": 80
+          },
+          "id": "toolu_01Q6gj1iuo3kGczoDfEVBbhK"
+        }
+      },
+      {
+        "index": 4,
+        "timestamp": 5.631,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01Q6gj1iuo3kGczoDfEVBbhK",
+          "content": "   896\u2192    def clean(self):\n   897\u2192        \"\"\"Validate the StockItem object (separate to field validation).\n   898\u2192\n   899\u2192        The following validation checks are performed:\n   900\u2192        - The 'part' and 'supplier_part.part' fields cannot point to the same Part object\n   901\u2192        - The 'part' is not virtual\n   902\u2192        - The 'part' does not belong to itself\n   903\u2192        - The location is not structural\n   904\u2192        - Quantity must be 1 if the StockItem has a serial number\n   905\u2192...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 5,
+        "timestamp": 8.841,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/stock/models.py",
+            "offset": 944,
+            "limit": 20
+          },
+          "id": "toolu_013V2LyefQBhdYpeLmS25P3M"
+        }
+      },
+      {
+        "index": 6,
+        "timestamp": 8.858,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_013V2LyefQBhdYpeLmS25P3M",
+          "content": "   944\u2192        if self.quantity < 0:\n   945\u2192            raise ValidationError({'quantity': _('Quantity must be greater than zero')})\n   946\u2192\n   947\u2192        # The 'supplier_part' field must point to the same part!\n   948\u2192        try:\n   949\u2192            if self.supplier_part is not None:\n   950\u2192                if self.supplier_part.part != self.part:\n   951\u2192                    raise ValidationError({\n   952\u2192                        'supplier_part': _(\n   953\u2192                            f\"Part type ...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 7,
+        "timestamp": 10.203,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now I'll add the `purchase_price` validation check right after the `quantity < 0` check:"
+      },
+      {
+        "index": 8,
+        "timestamp": 12.06,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "src/backend/InvenTree/stock/models.py",
+            "old_string": "        if self.quantity < 0:\n            raise ValidationError({'quantity': _('Quantity must be greater than zero')})\n\n        # The 'supplier_part' field must point to the same part!",
+            "new_string": "        if self.quantity < 0:\n            raise ValidationError({'quantity': _('Quantity must be greater than zero')})\n\n        if self.purchase_price is not None and self.purchase_price.amount < 0:\n            raise ValidationError({\n                'purchase_price': _('Purchase price must not be negative')\n            })\n\n        # The 'supplier_part' field must point to the same part!"
+          },
+          "id": "toolu_018sRej4o44dCw8f8nE7k2Fp"
+        }
+      },
+      {
+        "index": 9,
+        "timestamp": 12.09,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_018sRej4o44dCw8f8nE7k2Fp",
+          "content": "The file src/backend/InvenTree/stock/models.py has been updated successfully.",
+          "is_error": null
+        }
+      },
+      {
+        "index": 10,
+        "timestamp": 14.011,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Let me verify the change and check how `purchase_price` is defined to ensure I'm accessing its value correctly:"
+      },
+      {
+        "index": 11,
+        "timestamp": 14.659,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/stock/models.py",
+            "offset": 944,
+            "limit": 15
+          },
+          "id": "toolu_01HmKmM1VLoDx5V6T8uyoUaC"
+        }
+      },
+      {
+        "index": 12,
+        "timestamp": 14.901,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01HmKmM1VLoDx5V6T8uyoUaC",
+          "content": "   944\u2192        if self.quantity < 0:\n   945\u2192            raise ValidationError({'quantity': _('Quantity must be greater than zero')})\n   946\u2192\n   947\u2192        if self.purchase_price is not None and self.purchase_price.amount < 0:\n   948\u2192            raise ValidationError({\n   949\u2192                'purchase_price': _('Purchase price must not be negative')\n   950\u2192            })\n   951\u2192\n   952\u2192        # The 'supplier_part' field must point to the same part!\n   953\u2192        try:\n   954\u2192            if self...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 13,
+        "timestamp": 15.584,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Grep",
+          "input": {
+            "pattern": "purchase_price",
+            "path": "src/backend/InvenTree/stock/models.py",
+            "output_mode": "content",
+            "context": 2
+          },
+          "id": "toolu_01Cis2uJykDQM4Uz2MqqXRQm"
+        }
+      },
+      {
+        "index": 14,
+        "timestamp": 15.858,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01Cis2uJykDQM4Uz2MqqXRQm",
+          "content": "433-        purchase_order: Link to a PurchaseOrder (if this stock item was created from a PurchaseOrder)\n434-        sales_order: Link to a SalesOrder object (if the StockItem has been assigned to a SalesOrder)\n435:        purchase_price: The unit purchase price for this StockItem - this is the unit price at time of purchase (if this item was purchased from an external supplier)\n436-        packaging: Description of how the StockItem is packaged (e.g. \"reel\", \"loose\", \"tape\" etc)\n437-    \"\"\"\n--...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 15,
+        "timestamp": 21.942,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Grep",
+          "input": {
+            "pattern": "InvenTreeModelMoneyField",
+            "path": "src/backend/InvenTree",
+            "output_mode": "content",
+            "context": 3,
+            "glob": "*.py"
+          },
+          "id": "toolu_014f1i15y6k1BXtXUWQbnAwu"
+        }
+      },
+      {
+        "index": 16,
+        "timestamp": 22.275,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_014f1i15y6k1BXtXUWQbnAwu",
+          "content": "<persisted-output>\nOutput too large (67.6KB). Full output saved to: /Users/aryagm/.claude/projects/-Users-aryagm-code-e3-concept-tagging-2-data-inventree/4de80430-2727-46bc-a4e6-c3d87cce543a/tool-results/toolu_014f1i15y6k1BXtXUWQbnAwu.txt\n\nPreview (first 2KB):\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/part/models.py-3323-        verbose_name=_('Part'),\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/part/models.py-3324-    )\n/Users/...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 17,
+        "timestamp": 25.613,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Grep",
+          "input": {
+            "pattern": "class InvenTreeModelMoneyField",
+            "path": "src/backend/InvenTree",
+            "output_mode": "content",
+            "context": 10
+          },
+          "id": "toolu_018JcWvFczNfCcNkmP191MDD"
+        }
+      },
+      {
+        "index": 18,
+        "timestamp": 25.9,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_018JcWvFczNfCcNkmP191MDD",
+          "content": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/InvenTree/fields.py-78-        # This prevents issues related to early evaluation of the default currency value\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/InvenTree/fields.py-79-        kwargs['default_currency'] = ''\nsrc/backend/InvenTree/InvenTree/fields.py-80-    else:\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/InvenTree/fields.py-81-        # Overri...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 19,
+        "timestamp": 33.934,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Grep",
+          "input": {
+            "pattern": "purchase_price.*< 0\\|purchase_price\\.amount\\|\\.amount < 0",
+            "path": "src/backend/InvenTree",
+            "output_mode": "content",
+            "context": 2
+          },
+          "id": "toolu_01KHDz7CirEUzhTwZBaY9JeZ"
+        }
+      },
+      {
+        "index": 20,
+        "timestamp": 34.259,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01KHDz7CirEUzhTwZBaY9JeZ",
+          "content": "No matches found",
+          "is_error": null
+        }
+      },
+      {
+        "index": 21,
+        "timestamp": 36.185,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Grep",
+          "input": {
+            "pattern": "MoneyField.*< 0\\|money.*< 0\\|\\.amount",
+            "path": "src/backend/InvenTree",
+            "output_mode": "content",
+            "context": 2,
+            "glob": "*.py"
+          },
+          "id": "toolu_01Nm6anf8dyevbAJwPxEySqo"
+        }
+      },
+      {
+        "index": 22,
+        "timestamp": 36.499,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01Nm6anf8dyevbAJwPxEySqo",
+          "content": "No matches found",
+          "is_error": null
+        }
+      },
+      {
+        "index": 23,
+        "timestamp": 42.068,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Let me also check how the `purchase_price` field is defined more specifically to confirm the right comparison approach:"
+      },
+      {
+        "index": 24,
+        "timestamp": 42.583,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/stock/models.py",
+            "offset": 1204,
+            "limit": 15
+          },
+          "id": "toolu_01ArQ4fZZJPeFSFmjST2Vtpd"
+        }
+      },
+      {
+        "index": 25,
+        "timestamp": 42.615,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01ArQ4fZZJPeFSFmjST2Vtpd",
+          "content": "  1204\u2192        return StockStatus.text(self.status)\n  1205\u2192\n  1206\u2192    purchase_price = InvenTreeModelMoneyField(\n  1207\u2192        max_digits=19,\n  1208\u2192        decimal_places=6,\n  1209\u2192        blank=True,\n  1210\u2192        null=True,\n  1211\u2192        verbose_name=_('Purchase Price'),\n  1212\u2192        help_text=_('Single unit purchase price at time of purchase'),\n  1213\u2192    )\n  1214\u2192\n  1215\u2192    owner = models.ForeignKey(\n  1216\u2192        Owner,\n  1217\u2192        on_delete=models.SET_NULL,\n  1218\u2192        blank...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 26,
+        "timestamp": 45.47,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "The field is `null=True, blank=True`, confirming the `None` check is needed. The `InvenTreeModelMoneyField` extends `ModelMoneyField` from `django-money`, which stores a `Money` object. The `Money` object's `.amount` attribute gives the decimal value.\n\nThe implementation looks correct. Let me do a final verification of the added code:"
+      },
+      {
+        "index": 27,
+        "timestamp": 45.798,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/stock/models.py",
+            "offset": 940,
+            "limit": 20
+          },
+          "id": "toolu_01GkNHU1zGL4vJR9csFky46K"
+        }
+      },
+      {
+        "index": 28,
+        "timestamp": 45.82,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01GkNHU1zGL4vJR9csFky46K",
+          "content": "   940\u2192            # It *seems* that this only occurs in unit testing, though.\n   941\u2192            # Probably should investigate this at some point.\n   942\u2192            pass\n   943\u2192\n   944\u2192        if self.quantity < 0:\n   945\u2192            raise ValidationError({'quantity': _('Quantity must be greater than zero')})\n   946\u2192\n   947\u2192        if self.purchase_price is not None and self.purchase_price.amount < 0:\n   948\u2192            raise ValidationError({\n   949\u2192                'purchase_price': _('Purcha...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 29,
+        "timestamp": 50.474,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "The change is in place and correct. Here's a summary of what was done:\n\n**Change made to `src/backend/InvenTree/stock/models.py`:**\n\nAdded a validation check in `StockItem.clean()` (after the existing `quantity < 0` check) that raises a `ValidationError` if `purchase_price` is set to a negative value:\n\n```python\nif self.purchase_price is not None and self.purchase_price.amount < 0:\n    raise ValidationError({\n        'purchase_price': _('Purchase price must not be negative')\n    })\n```\n\n- The `is not None` guard is necessary because `purchase_price` is a nullable field (`null=True, blank=True`).\n- `.amount` accesses the decimal numeric value from the `Money` object returned by `InvenTreeModelMoneyField`.\n- The error is keyed to `'purchase_price'` so Django will associate it with the correct form field.\n- The message is wrapped in `_()` for internationalization, consistent with the rest of the codebase.\n\nTASK_COMPLETE"
+      }
+    ],
+    "tool_events": [
+      {
+        "index": 0,
+        "timestamp": 3.286,
+        "tool_name": "Grep",
+        "tool_input": {
+          "pattern": "def clean",
+          "path": "src/backend/InvenTree/stock/models.py",
+          "output_mode": "content",
+          "context": 5
+        },
+        "file_path": "src/backend/InvenTree/stock/models.py"
+      },
+      {
+        "index": 1,
+        "timestamp": 5.472,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/stock/models.py",
+          "offset": 896,
+          "limit": 80
+        },
+        "file_path": "src/backend/InvenTree/stock/models.py"
+      },
+      {
+        "index": 2,
+        "timestamp": 8.841,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/stock/models.py",
+          "offset": 944,
+          "limit": 20
+        },
+        "file_path": "src/backend/InvenTree/stock/models.py"
+      },
+      {
+        "index": 3,
+        "timestamp": 12.06,
+        "tool_name": "Edit",
+        "tool_input": {
+          "replace_all": false,
+          "file_path": "src/backend/InvenTree/stock/models.py",
+          "old_string": "        if self.quantity < 0:\n            raise ValidationError({'quantity': _('Quantity must be greater than zero')})\n\n        # The 'supplier_part' field must point to the same part!",
+          "new_string": "        if self.quantity < 0:\n            raise ValidationError({'quantity': _('Quantity must be greater than zero')})\n\n        if self.purchase_price is not None and self.purchase_price.amount < 0:\n            raise ValidationError({\n                'purchase_price': _('Purchase price must not be negative')\n            })\n\n        # The 'supplier_part' field must point to the same part!"
+        },
+        "file_path": null
+      },
+      {
+        "index": 4,
+        "timestamp": 14.659,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/stock/models.py",
+          "offset": 944,
+          "limit": 15
+        },
+        "file_path": "src/backend/InvenTree/stock/models.py"
+      },
+      {
+        "index": 5,
+        "timestamp": 15.584,
+        "tool_name": "Grep",
+        "tool_input": {
+          "pattern": "purchase_price",
+          "path": "src/backend/InvenTree/stock/models.py",
+          "output_mode": "content",
+          "context": 2
+        },
+        "file_path": "src/backend/InvenTree/stock/models.py"
+      },
+      {
+        "index": 6,
+        "timestamp": 21.942,
+        "tool_name": "Grep",
+        "tool_input": {
+          "pattern": "InvenTreeModelMoneyField",
+          "path": "src/backend/InvenTree",
+          "output_mode": "content",
+          "context": 3,
+          "glob": "*.py"
+        },
+        "file_path": "src/backend/InvenTree"
+      },
+      {
+        "index": 7,
+        "timestamp": 25.613,
+        "tool_name": "Grep",
+        "tool_input": {
+          "pattern": "class InvenTreeModelMoneyField",
+          "path": "src/backend/InvenTree",
+          "output_mode": "content",
+          "context": 10
+        },
+        "file_path": "src/backend/InvenTree"
+      },
+      {
+        "index": 8,
+        "timestamp": 33.934,
+        "tool_name": "Grep",
+        "tool_input": {
+          "pattern": "purchase_price.*< 0\\|purchase_price\\.amount\\|\\.amount < 0",
+          "path": "src/backend/InvenTree",
+          "output_mode": "content",
+          "context": 2
+        },
+        "file_path": "src/backend/InvenTree"
+      },
+      {
+        "index": 9,
+        "timestamp": 36.185,
+        "tool_name": "Grep",
+        "tool_input": {
+          "pattern": "MoneyField.*< 0\\|money.*< 0\\|\\.amount",
+          "path": "src/backend/InvenTree",
+          "output_mode": "content",
+          "context": 2,
+          "glob": "*.py"
+        },
+        "file_path": "src/backend/InvenTree"
+      },
+      {
+        "index": 10,
+        "timestamp": 42.583,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/stock/models.py",
+          "offset": 1204,
+          "limit": 15
+        },
+        "file_path": "src/backend/InvenTree/stock/models.py"
+      },
+      {
+        "index": 11,
+        "timestamp": 45.798,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/stock/models.py",
+          "offset": 940,
+          "limit": 20
+        },
+        "file_path": "src/backend/InvenTree/stock/models.py"
+      }
+    ],
+    "total_turns": 13
+  },
+  "agent_diff": "diff --git a/src/backend/InvenTree/stock/models.py b/src/backend/InvenTree/stock/models.py\nindex b9f2c29..e2618b8 100644\n--- a/src/backend/InvenTree/stock/models.py\n+++ b/src/backend/InvenTree/stock/models.py\n@@ -944,6 +944,11 @@ class StockItem(\n         if self.quantity < 0:\n             raise ValidationError({'quantity': _('Quantity must be greater than zero')})\n \n+        if self.purchase_price is not None and self.purchase_price.amount < 0:\n+            raise ValidationError({\n+                'purchase_price': _('Purchase price must not be negative')\n+            })\n+\n         # The 'supplier_part' field must point to the same part!\n         try:\n             if self.supplier_part is not None:\n",
+  "files_changed": [
+    "src/backend/InvenTree/stock/models.py"
+  ],
+  "verification": {
+    "passed": false,
+    "output": "python: can't open file '/Users/aryagm/code/e3/concept-tagging-2/data/inventree/benchmarks/verification/ct2_stock_purchase_price.py': [Errno 2] No such file or directory\n",
+    "exit_code": 2
+  },
+  "llm_judge": {
+    "score": 0.915,
+    "breakdown": {
+      "correctness": 0.9,
+      "completeness": 0.9,
+      "code_quality": 0.95
+    },
+    "reasoning": "The agent's solution correctly adds a purchase_price validation check inside `StockItem.clean()`, which is exactly where the task specifies. It properly handles the None case (`self.purchase_price is not None`), checks the numeric amount via `.amount` (appropriate since `purchase_price` is a django-money MoneyField in InvenTree), and raises a `ValidationError` with a descriptive, internationalized message using `_()`. The code follows the exact same pattern as the existing `quantity` check immediately above it, making it well-integrated. The dict-style `ValidationError({'purchase_price': ...})` matches the codebase convention. The verification failure is due to a missing test script (`No such file or directory`), not a defect in the solution itself, so it should not heavily penalize correctness. Minor deduction because we can't confirm runtime behavior without passing verification, and there's a slight edge case question about whether `purchase_price.amount` could itself be in a state where the comparison fails (though in practice django-money's Amount is always numeric when not None)."
+  },
+  "cost": {
+    "input_tokens": 14,
+    "output_tokens": 2782,
+    "total_cost_usd": 0.288238,
+    "wall_clock_secs": 50.5
+  },
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 8915,
+    "cache_read_input_tokens": 245608,
+    "output_tokens": 2782,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8915,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "is_error": false,
+  "error_msg": ""
+}

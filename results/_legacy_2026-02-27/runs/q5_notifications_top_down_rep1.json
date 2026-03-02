@@ -1,0 +1,264 @@
+{
+  "metadata": {
+    "question_id": "q5_notifications",
+    "condition": "top_down",
+    "rep": 1,
+    "model": "claude-sonnet-4-6",
+    "timestamp": "2026-02-27T15:14:49.762671+00:00"
+  },
+  "transcript": {
+    "messages": [
+      {
+        "index": 0,
+        "timestamp": 1.076,
+        "role": "system",
+        "content_type": "text",
+        "content": {
+          "subtype": "init",
+          "data": {
+            "type": "system",
+            "subtype": "init",
+            "cwd": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree",
+            "session_id": "0e6790c2-f013-464d-a5e8-3b71d73adcf2",
+            "tools": [
+              "Task",
+              "TaskOutput",
+              "Bash",
+              "Glob",
+              "Grep",
+              "ExitPlanMode",
+              "Read",
+              "Edit",
+              "Write",
+              "NotebookEdit",
+              "WebFetch",
+              "TodoWrite",
+              "WebSearch",
+              "TaskStop",
+              "AskUserQuestion",
+              "Skill",
+              "EnterPlanMode",
+              "EnterWorktree",
+              "ToolSearch"
+            ],
+            "mcp_servers": [
+              {
+                "name": "claude.ai Gmail",
+                "status": "needs-auth"
+              },
+              {
+                "name": "claude.ai Google Calendar",
+                "status": "needs-auth"
+              }
+            ],
+            "model": "claude-sonnet-4-6",
+            "permissionMode": "bypassPermissions",
+            "slash_commands": [
+              "keybindings-help",
+              "debug",
+              "compact",
+              "context",
+              "cost",
+              "init",
+              "pr-comments",
+              "release-notes",
+              "review",
+              "security-review",
+              "extra-usage",
+              "insights"
+            ],
+            "apiKeySource": "none",
+            "claude_code_version": "2.1.52",
+            "output_style": "default",
+            "agents": [
+              "Bash",
+              "general-purpose",
+              "statusline-setup",
+              "Explore",
+              "Plan"
+            ],
+            "skills": [
+              "keybindings-help",
+              "debug"
+            ],
+            "plugins": [],
+            "uuid": "53ccd791-8943-4e56-b4a6-759a16ac41dc",
+            "fast_mode_state": "off"
+          }
+        }
+      },
+      {
+        "index": 1,
+        "timestamp": 3.061,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Glob",
+          "input": {
+            "pattern": ".concept-index.json"
+          },
+          "id": "toolu_01XQDNSYgyjwNn4xwpwDxpNN"
+        }
+      },
+      {
+        "index": 2,
+        "timestamp": 3.427,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Glob",
+          "input": {
+            "pattern": "**/*notif*"
+          },
+          "id": "toolu_01CU4gMd9HkavbAaFADsGos4"
+        }
+      },
+      {
+        "index": 3,
+        "timestamp": 3.432,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01XQDNSYgyjwNn4xwpwDxpNN",
+          "content": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/.concept-index.json",
+          "is_error": null
+        }
+      },
+      {
+        "index": 4,
+        "timestamp": 3.671,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01CU4gMd9HkavbAaFADsGos4",
+          "content": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/assets/images/concepts/ui_notifications_menu.png\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/assets/images/part/notification_flyout.png\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/assets/images/part/notification_header.png\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/assets/images/part/notification_history.png\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/d...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 5,
+        "timestamp": 5.576,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/.concept-index.json"
+          },
+          "id": "toolu_01YTFCiPco9Xr8fk3TyB8XZe"
+        }
+      },
+      {
+        "index": 6,
+        "timestamp": 5.808,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01YTFCiPco9Xr8fk3TyB8XZe",
+          "content": "     1\u2192{\n     2\u2192  \"version\": 1,\n     3\u2192  \"strategy\": \"top_down\",\n     4\u2192  \"generated_at\": \"2026-02-27T00:00:00Z\",\n     5\u2192  \"concepts\": {\n     6\u2192    \"parts\": {\n     7\u2192      \"description\": \"Core part and component catalogue: part definitions, categories, parameters, templates, variants, related parts, attachments, and test templates. The central domain object in InvenTree.\",\n     8\u2192      \"files\": [\n     9\u2192        {\"path\": \"src/backend/InvenTree/part/models.py\", \"role\": \"model\"},\n    10\u2192        {\"p...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 7,
+        "timestamp": 5.832,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/common/notifications.py"
+          },
+          "id": "toolu_01QicT6DreSH2xkYswGuXa32"
+        }
+      },
+      {
+        "index": 8,
+        "timestamp": 5.841,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01QicT6DreSH2xkYswGuXa32",
+          "content": "     1\u2192\"\"\"Base classes and functions for notifications.\"\"\"\n     2\u2192\n     3\u2192from dataclasses import dataclass\n     4\u2192from datetime import timedelta\n     5\u2192from typing import Optional\n     6\u2192\n     7\u2192from django.contrib.auth import get_user_model\n     8\u2192from django.contrib.auth.models import Group\n     9\u2192from django.db.models import Model\n    10\u2192from django.utils.translation import gettext_lazy as _\n    11\u2192\n    12\u2192import structlog\n    13\u2192\n    14\u2192import common.models\n    15\u2192from InvenTree.exceptions ...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 9,
+        "timestamp": 20.206,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "The concept index and the file contents confirm the answer clearly. Here's what was found:\n\n---\n\n## Notification System Location\n\n### Data Models \u2014 `src/backend/InvenTree/common/models.py`\nThe Django ORM models for storing notifications live in `common/models.py`. This is evidenced by:\n- Migrations `0012_notificationentry.py` and `0014_notificationmessage.py` both under `common/migrations/`, indicating the `NotificationEntry` and `NotificationMessage` models are declared in `common/models.py`.\n- `notifications.py` itself imports and uses `common.models.NotificationEntry` directly (e.g. `common.models.NotificationEntry.check_recent(...)` and `common.models.NotificationEntry.notify(...)`).\n\n### Dispatch Logic \u2014 `src/backend/InvenTree/common/notifications.py`\nAll of the notification-triggering logic is implemented here:\n- **`NotificationBody`** dataclass \u2014 a structured container describing a notification (name, slug, message, HTML template).\n- **`InvenTreeNotificationBodies`** \u2014 a collection of pre-defined notification bodies (`NewOrder`, `OrderCanceled`, `ItemsReceived`, etc.).\n- **`trigger_notification()`** \u2014 the central dispatch function. It:\n  1. Guards against sending during data import/rebuild.\n  2. Resolves target users from `User`, `Group`, or `Owner` objects.\n  3. Filters out inactive users or those lacking view permission.\n  4. Iterates over all registered plugins with the `NOTIFICATION` mixin and calls `plugin.send_notification(...)`.\n  5. Records the notification via `NotificationEntry.notify(...)` to prevent duplicate sends within a 24-hour window.\n\n### Supporting Pieces\n- **`src/backend/InvenTree/plugin/base/integration/NotificationMixin.py`** \u2014 the plugin mixin that notification delivery plugins (email, Slack, UI) implement.\n- **`src/backend/InvenTree/common/api.py`** and **`src/backend/InvenTree/common/serializers.py`** \u2014 API layer for reading/dismissing notifications.\n\n---\n\nANSWER_FILES:\n- src/backend/InvenTree/common/notifications.py\n- src/backend/InvenTree/common/models.py"
+      }
+    ],
+    "tool_events": [
+      {
+        "index": 0,
+        "timestamp": 3.061,
+        "tool_name": "Glob",
+        "tool_input": {
+          "pattern": ".concept-index.json"
+        },
+        "file_path": null
+      },
+      {
+        "index": 1,
+        "timestamp": 3.427,
+        "tool_name": "Glob",
+        "tool_input": {
+          "pattern": "**/*notif*"
+        },
+        "file_path": null
+      },
+      {
+        "index": 2,
+        "timestamp": 5.576,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/.concept-index.json"
+        },
+        "file_path": ".concept-index.json"
+      },
+      {
+        "index": 3,
+        "timestamp": 5.832,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/common/notifications.py"
+        },
+        "file_path": "src/backend/InvenTree/common/notifications.py"
+      }
+    ],
+    "total_turns": 5
+  },
+  "answer_files": [
+    "src/backend/InvenTree/common/notifications.py",
+    "src/backend/InvenTree/common/models.py"
+  ],
+  "cost": {
+    "input_tokens": 5,
+    "output_tokens": 882,
+    "total_cost_usd": 0.17378,
+    "wall_clock_secs": 20.23
+  },
+  "usage": {
+    "input_tokens": 5,
+    "cache_creation_input_tokens": 20165,
+    "cache_read_input_tokens": 51348,
+    "output_tokens": 882,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20165,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "is_error": false,
+  "error_msg": ""
+}

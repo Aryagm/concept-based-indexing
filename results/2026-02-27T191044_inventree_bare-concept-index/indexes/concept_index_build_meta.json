@@ -1,0 +1,1368 @@
+{
+  "strategy": "concept_index",
+  "input_tokens": 28,
+  "output_tokens": 20866,
+  "total_cost_usd": 1.456168,
+  "wall_clock_secs": 294.8,
+  "concepts_created": 0,
+  "files_indexed": 0,
+  "transcript": {
+    "messages": [
+      {
+        "index": 0,
+        "timestamp": 5.679,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs && echo \"---\" && cat /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/README.md 2>/dev/null || true",
+            "description": "List root files and read README"
+          }
+        }
+      },
+      {
+        "index": 1,
+        "timestamp": 7.762,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_019FTnJmuRFRthR4a7XGvxr2",
+          "content": "__init__.py\n_includes\nci\ndocs\nextract_schema.py\ngenerated\nLICENSE\nmain.py\nmkdocs.yml\nmlc_config.json\nREADME.md\nrequirements.in\nrequirements.txt\n---\n# InvenTree Documentation\n\n[![Documentation Status](https://readthedocs.org/projects/inventree/badge/?version=latest)](https://inventree.readthedocs.io/en/latest/?badge=latest)\n\nThis repository hosts the [official documentation](https://inventree.readthedocs.io/) for [InvenTree](https://github.com/inventree/inventree), an open source inventory manage...[truncated]",
+          "is_error": false
+        }
+      },
+      {
+        "index": 2,
+        "timestamp": 13.386,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/ | head -40",
+            "description": "List docs subdirectory"
+          }
+        }
+      },
+      {
+        "index": 3,
+        "timestamp": 13.848,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01236Muib4REwPiBx6GUeLD8",
+          "content": "__init__.py\napi\napp\nassets\nbarcodes\nconcepts\ndemo.md\ndevelop\nfaq.md\nhooks.py\nindex.md\njavascripts\nmanufacturing\npart\nplugins\nprivacy.md\nproject\npurchasing\nreleases\nreport\nsales\nsecurity.md\nsettings\nstart\nstock\nstylesheets\ntroubleshooting.md\nwebfonts",
+          "is_error": false
+        }
+      },
+      {
+        "index": 4,
+        "timestamp": 14.06,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "find /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs -name \"*.py\" | head -20",
+            "description": "Find Python source files"
+          }
+        }
+      },
+      {
+        "index": 5,
+        "timestamp": 14.169,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_014yLszAi3ACYUVMTu1N3Wmx",
+          "content": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/ci/check_mkdocs_config.py\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/__init__.py\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/hooks.py\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/__init__.py\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+          "is_error": false
+        }
+      },
+      {
+        "index": 6,
+        "timestamp": 17.976,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "find /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs -name \"*.md\" | sort | head -80",
+            "description": "Find all markdown files in docs"
+          }
+        }
+      },
+      {
+        "index": 7,
+        "timestamp": 19.087,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01EzXnWyXjyc4pgeqZvHpGXp",
+          "content": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/api/browse.md\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/api/bulk_delete.md\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/api/download.md\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/api/index.md\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/api/metadata.md\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/api/python/currency.md\n/Users/ar...[truncated]",
+          "is_error": false
+        }
+      },
+      {
+        "index": 8,
+        "timestamp": 19.328,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/part/ && ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/stock/ && ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/api/",
+            "description": "Explore key docs directories"
+          }
+        }
+      },
+      {
+        "index": 9,
+        "timestamp": 19.434,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01NDRFcFeq7XdVH1HquqL9tN",
+          "content": "create.md\nindex.md\nnotification.md\npricing.md\nrevision.md\nstocktake.md\ntemplate.md\ntest.md\ntrackable.md\nviews.md\nvirtual.md\nadjust.md\navailability.md\nexpiry.md\nindex.md\nowner.md\nstatus.md\ntest.md\ntraceability.md\ntracking.md\nbrowse.md\nbulk_delete.md\ndownload.md\nindex.md\nmetadata.md\npython\nschema\nschema.md",
+          "is_error": false
+        }
+      },
+      {
+        "index": 10,
+        "timestamp": 23.814,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "find /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs -name \"*.md\" | sort | tail -80",
+            "description": "Find remaining markdown files"
+          }
+        }
+      },
+      {
+        "index": 11,
+        "timestamp": 24.769,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01W5kPYwyo3qWcnHUUsqFB1b",
+          "content": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/releases/0.1.8.md\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/releases/0.2.0.md\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/releases/0.2.1.md\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/releases/0.2.2.md\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/releases/0.2.3.md\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/releases/0.2.4.md\n/U...[truncated]",
+          "is_error": false
+        }
+      },
+      {
+        "index": 12,
+        "timestamp": 25.025,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "cat /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py && echo \"---\" && cat /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py",
+            "description": "Read main Python files"
+          }
+        }
+      },
+      {
+        "index": 13,
+        "timestamp": 25.134,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01E5HqAVVgReud6DTg7Ahq6n",
+          "content": "\"\"\"Main entry point for the documentation build process.\"\"\"\n\nimport json\nimport logging\nimport os\nimport subprocess\nimport textwrap\nfrom pathlib import Path\nfrom typing import Literal, Optional\n\nimport requests\nimport yaml\n\n# Debugging output - useful for diagnosing CI build issues\nprint('loading ./docs/main.py...')\n\nlogging.getLogger('openapidocs').setLevel(logging.ERROR)\n\n# Print out some useful debugging information\n# Ref: https://docs.readthedocs.io/en/stable/reference/environment-variables....[truncated]",
+          "is_error": false
+        }
+      },
+      {
+        "index": 14,
+        "timestamp": 35.242,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/plugins/ && ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/purchasing/ && ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/settings/",
+            "description": "List plugins, purchasing, settings docs"
+          }
+        }
+      },
+      {
+        "index": 15,
+        "timestamp": 36.427,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01GXbTCgHyYY7uj7Fue3RJGf",
+          "content": "builtin\ncreator.md\ndevelop.md\nfrontend.md\nindex.md\ninstall.md\nmachines\nmetadata.md\nmixins\ntags.md\ntest.md\nwalkthrough.md\nindex.md\nmanufacturer.md\npurchase_order.md\nsupplier.md\nadmin.md\nemail.md\nerror_codes.md\nexperimental.md\nexport.md\nglobal.md\nimport.md\nlogs.md\nMFA.md\npermissions.md\nreference.md\nSSO.md\ntasks.md\nuser.md",
+          "is_error": false
+        }
+      },
+      {
+        "index": 16,
+        "timestamp": 36.839,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "cat /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/hooks.py && echo \"---\" && cat /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/ci/check_mkdocs_config.py",
+            "description": "Read hooks.py and CI check script"
+          }
+        }
+      },
+      {
+        "index": 17,
+        "timestamp": 36.934,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01JFWaquJhFSmivoW28XWJ6R",
+          "content": "\"\"\"Custom mkdocs hooks, using the mkdocs-simple-hooks plugin.\"\"\"\n\nimport json\nimport os\nimport re\nfrom datetime import datetime\nfrom distutils.version import StrictVersion  # type: ignore[import]\nfrom pathlib import Path\n\nimport requests\n\nhere = Path(__file__).parent\n\n\ndef fetch_rtd_versions():\n    \"\"\"Get a list of RTD docs versions to build the version selector.\"\"\"\n    print('Fetching documentation versions from ReadTheDocs')\n\n    versions = []\n\n    def make_request(url, headers):\n        \"\"\"Ma...[truncated]",
+          "is_error": false
+        }
+      },
+      {
+        "index": 18,
+        "timestamp": 55.261,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/plugins/mixins/ && ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/plugins/builtin/ && ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/plugins/machines/",
+            "description": "List plugin subdirectories"
+          }
+        }
+      },
+      {
+        "index": 19,
+        "timestamp": 55.826,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_016ePzs7k4WTKkKxzaUYPZmo",
+          "content": "action.md\napi.md\napp.md\nbarcode.md\ncurrency.md\nevent.md\nexport.md\nicon.md\nlabel.md\nlocate.md\nmachine.md\nmail.md\nnavigation.md\nnotification.md\nreport.md\nschedule.md\nsettings.md\nsupplier.md\ntransition.md\nui.md\nurls.md\nvalidation.md\nauto_create_builds.md\nauto_issue.md\nbarcode_digikey.md\nbarcode_index.md\nbarcode_lcsc.md\nbarcode_mouser.md\nbarcode_tme.md\nbom_exporter.md\ncurrency_exchange.md\nemail_notification.md\nindex.md\ninventree_barcode.md\ninventree_exporter.md\ninventree_label_machine.md\ninventree_l...[truncated]",
+          "is_error": false
+        }
+      },
+      {
+        "index": 20,
+        "timestamp": 56.051,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "find /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs -name \"*.py\" -o -name \"*.ts\" -o -name \"*.tsx\" -o -name \"*.js\" -o -name \"*.jsx\" | sort",
+            "description": "Find all source code files"
+          }
+        }
+      },
+      {
+        "index": 21,
+        "timestamp": 56.143,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01GiJgTMFmwgf9zuYZdy2MC9",
+          "content": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/__init__.py\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/ci/check_mkdocs_config.py\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/__init__.py\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/hooks.py\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/javascripts/brands.js\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/javascripts/extra.js\n/Users/aryagm/code...[truncated]",
+          "is_error": false
+        }
+      },
+      {
+        "index": 22,
+        "timestamp": 81.998,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now I have a comprehensive view of the codebase. Let me explore a few more key doc files before writing the concept index."
+      },
+      {
+        "index": 23,
+        "timestamp": 82.994,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "head -30 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/part/index.md && echo \"---\" && head -30 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/stock/index.md",
+            "description": "Read key index files for part and stock"
+          }
+        }
+      },
+      {
+        "index": 24,
+        "timestamp": 83.949,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_014Yof1NYoCwxbQ4M84H9BKg",
+          "content": "---\ntitle: Parts\n---\n\n## Part\n\nThe *Part* is the core element of the InvenTree ecosystem. A Part object is the archetype of any stock item in your inventory. Parts are arranged in hierarchical categories which are used to organize and filter parts by function.\n\n## Part Category\n\nPart categories are very flexible and can be easily arranged to match a particular user requirement. Each part category displays a list of all parts *under* that given category. This means that any part belonging to a pa...[truncated]",
+          "is_error": false
+        }
+      },
+      {
+        "index": 25,
+        "timestamp": 84.207,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "head -20 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/manufacturing/index.md && echo \"---\" && head -20 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/plugins/index.md && echo \"---\" && head -20 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/report/index.md",
+            "description": "Read manufacturing, plugins, report index files"
+          }
+        }
+      },
+      {
+        "index": 26,
+        "timestamp": 84.29,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01X8PubAix2JXCMJ4CMCAYKx",
+          "content": "---\ntitle: Manufacturing\n---\n\n## Manufacturing\n\nInvenTree offers a comprehensive and flexible manufacturing system designed to streamline production workflows, manage inventory consumption, and track build progress in real-time. It is ideal for organizations looking to manage in-house manufacturing, sub-assemblies, and production lines with high visibility and control.\n\n### BOM Support\n\nInvenTree provides comprehensive multi-level BOM (Bill of Material) support, allowing users to define complex ...[truncated]",
+          "is_error": false
+        }
+      },
+      {
+        "index": 27,
+        "timestamp": 113.33,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now I have everything I need. Let me build the concept index and add tags to the Python source files."
+      },
+      {
+        "index": 28,
+        "timestamp": 114.602,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "TodoWrite",
+          "input": {
+            "todos": [
+              {
+                "content": "Write .concept-index.json to repo root",
+                "activeForm": "Writing .concept-index.json to repo root",
+                "status": "in_progress"
+              },
+              {
+                "content": "Add @concept tags to Python source files",
+                "activeForm": "Adding @concept tags to Python source files",
+                "status": "pending"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "index": 29,
+        "timestamp": 114.613,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01QLGXvU6B392weJ7ns8tC2j",
+          "content": "Todos have been modified successfully. Ensure that you continue to use the todo list to track your progress. Please proceed with the current tasks if applicable",
+          "is_error": null
+        }
+      },
+      {
+        "index": 30,
+        "timestamp": 204.572,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Write",
+          "input": {
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/.concept-index.json",
+            "content": "{\n  \"version\": 2,\n  \"strategy\": \"top_down\",\n  \"generated_at\": \"2026-02-27T00:00:00Z\",\n  \"concepts\": {\n    \"part-management\": {\n      \"description\": \"Core Part catalog: part definitions, categories, templates, parameters, revisions, pricing, trackable/virtual variants, stocktake, and test templates\",\n      \"files\": [\n        {\"path\": \"docs/part/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/part/create.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/template.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/revision.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/trackable.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/virtual.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/views.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/pricing.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/stocktake.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/test.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/notification.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/concepts/parameters.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/concepts/pricing.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/concepts/units.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/concepts/custom_states.md\", \"role\": \"concept\"}\n      ],\n      \"docs\": [\n        \"docs/part/index.md\",\n        \"docs/concepts/parameters.md\",\n        \"docs/concepts/pricing.md\"\n      ],\n      \"related\": [\"stock-management\", \"manufacturing\", \"barcodes\", \"reports-labels\"]\n    },\n    \"stock-management\": {\n      \"description\": \"Stock items, locations, adjustments, availability, expiry, ownership, status, traceability, and stock-movement tracking\",\n      \"files\": [\n        {\"path\": \"docs/stock/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/stock/adjust.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/availability.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/expiry.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/owner.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/status.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/test.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/traceability.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/tracking.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"docs/stock/index.md\",\n        \"docs/stock/traceability.md\"\n      ],\n      \"related\": [\"part-management\", \"manufacturing\", \"barcodes\", \"reports-labels\"]\n    },\n    \"manufacturing\": {\n      \"description\": \"Build orders, Bill of Materials (BOM), stock allocation for builds, build outputs, and external manufacturing workflows\",\n      \"files\": [\n        {\"path\": \"docs/manufacturing/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/manufacturing/build.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/manufacturing/bom.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/manufacturing/allocate.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/manufacturing/output.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/manufacturing/example.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/manufacturing/external.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/bom.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/build.md\", \"role\": \"api-schema\"}\n      ],\n      \"docs\": [\n        \"docs/manufacturing/index.md\",\n        \"docs/manufacturing/bom.md\"\n      ],\n      \"related\": [\"part-management\", \"stock-management\", \"purchasing\"]\n    },\n    \"purchasing\": {\n      \"description\": \"Purchase orders, supplier management, manufacturer management, and supplier parts\",\n      \"files\": [\n        {\"path\": \"docs/purchasing/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/purchasing/purchase_order.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/purchasing/supplier.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/purchasing/manufacturer.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/order.md\", \"role\": \"api-schema\"}\n      ],\n      \"docs\": [\n        \"docs/purchasing/index.md\",\n        \"docs/purchasing/purchase_order.md\"\n      ],\n      \"related\": [\"company-management\", \"stock-management\", \"part-management\"]\n    },\n    \"sales\": {\n      \"description\": \"Sales orders, customer management, and return order (RMA) handling\",\n      \"files\": [\n        {\"path\": \"docs/sales/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/sales/sales_order.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/sales/customer.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/sales/return_order.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/order.md\", \"role\": \"api-schema\"}\n      ],\n      \"docs\": [\n        \"docs/sales/index.md\",\n        \"docs/sales/sales_order.md\"\n      ],\n      \"related\": [\"company-management\", \"stock-management\", \"part-management\"]\n    },\n    \"company-management\": {\n      \"description\": \"Company profiles (suppliers, customers, manufacturers), contacts, addresses, and currency handling\",\n      \"files\": [\n        {\"path\": \"docs/concepts/company.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/api/schema/company.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/python/currency.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"docs/concepts/company.md\"\n      ],\n      \"related\": [\"purchasing\", \"sales\", \"part-management\"]\n    },\n    \"barcodes\": {\n      \"description\": \"Barcode scanning (internal and external formats), custom barcode plugins, and barcode label printing\",\n      \"files\": [\n        {\"path\": \"docs/barcodes/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/barcodes/internal.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/barcodes/external.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/barcodes/custom.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/barcode.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/barcode.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/plugins/mixins/barcode.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/builtin/barcode_digikey.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/barcode_index.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/barcode_lcsc.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/barcode_mouser.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/barcode_tme.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/inventree_barcode.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/report/barcodes.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"docs/barcodes/index.md\",\n        \"docs/barcodes/internal.md\"\n      ],\n      \"related\": [\"reports-labels\", \"plugin-system\", \"stock-management\"]\n    },\n    \"plugin-system\": {\n      \"description\": \"Plugin architecture, mixin interfaces, plugin installation/development, builtin plugins, frontend plugins, and machine integrations\",\n      \"files\": [\n        {\"path\": \"docs/plugins/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/plugins/install.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/develop.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/frontend.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/walkthrough.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/tags.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/metadata.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/creator.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/test.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/mixins/action.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/api.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/app.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/barcode.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/currency.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/event.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/export.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/icon.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/label.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/locate.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/machine.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/mail.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/navigation.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/notification.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/report.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/schedule.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/settings.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/supplier.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/transition.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/ui.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/urls.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/validation.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/builtin/index.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/auto_create_builds.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/auto_issue.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/bom_exporter.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/currency_exchange.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/email_notification.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/inventree_exporter.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/inventree_label_machine.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/inventree_label_sheet.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/inventree_label.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/parameter_exporter.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/part_notifications.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/slack_notification.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/stocktake_exporter.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/ui_notification.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/machines/label_printer.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/machines/overview.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/machine.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/plugins.md\", \"role\": \"api-schema\"}\n      ],\n      \"docs\": [\n        \"docs/plugins/index.md\",\n        \"docs/plugins/develop.md\",\n        \"docs/plugins/install.md\"\n      ],\n      \"related\": [\"reports-labels\", \"barcodes\", \"settings-configuration\", \"rest-api\"]\n    },\n    \"reports-labels\": {\n      \"description\": \"HTML/PDF report and label template generation, template editor, WeasyPrint rendering, context variables, helper tags, and label printing via plugins\",\n      \"files\": [\n        {\"path\": \"docs/report/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/report/report.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/report/labels.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/report/context_variables.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/report/helpers.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/report/barcodes.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/report/samples.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/report/template_editor.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/report/weasyprint.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/report.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/label.md\", \"role\": \"api-schema\"},\n        {\"path\": \"main.py\", \"role\": \"macro\"}\n      ],\n      \"docs\": [\n        \"docs/report/index.md\",\n        \"docs/report/context_variables.md\"\n      ],\n      \"related\": [\"plugin-system\", \"barcodes\", \"part-management\", \"stock-management\"]\n    },\n    \"rest-api\": {\n      \"description\": \"REST API endpoints, OpenAPI schema generation and splitting, API authentication, browsable API, bulk operations, and metadata endpoints\",\n      \"files\": [\n        {\"path\": \"docs/api/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/api/schema.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/api/browse.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/bulk_delete.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/download.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/metadata.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/python/index.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/python/examples.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/python/currency.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/auth.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/background-task.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/general.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/user.md\", \"role\": \"api-schema\"},\n        {\"path\": \"extract_schema.py\", \"role\": \"tool\"}\n      ],\n      \"docs\": [\n        \"docs/api/index.md\",\n        \"docs/api/schema.md\"\n      ],\n      \"related\": [\"user-authentication\", \"plugin-system\", \"settings-configuration\"]\n    },\n    \"settings-configuration\": {\n      \"description\": \"Global and per-user settings management, admin panel, email configuration, background tasks, error codes, data import/export, and experimental features\",\n      \"files\": [\n        {\"path\": \"docs/settings/global.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/settings/user.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/settings/admin.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/email.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/tasks.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/logs.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/reference.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/settings/error_codes.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/settings/experimental.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/export.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/import.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/settings.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/background-task.md\", \"role\": \"api-schema\"},\n        {\"path\": \"main.py\", \"role\": \"macro\"}\n      ],\n      \"docs\": [\n        \"docs/settings/global.md\",\n        \"docs/settings/reference.md\"\n      ],\n      \"related\": [\"user-authentication\", \"plugin-system\", \"rest-api\"]\n    },\n    \"user-authentication\": {\n      \"description\": \"User accounts, permissions and roles, Single Sign-On (SSO), Multi-Factor Authentication (MFA), and API token authentication\",\n      \"files\": [\n        {\"path\": \"docs/settings/SSO.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/MFA.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/permissions.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/accounts.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/auth.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/user.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/concepts/threat_model.md\", \"role\": \"concept\"}\n      ],\n      \"docs\": [\n        \"docs/settings/permissions.md\",\n        \"docs/settings/SSO.md\",\n        \"docs/settings/MFA.md\"\n      ],\n      \"related\": [\"settings-configuration\", \"rest-api\"]\n    },\n    \"getting-started\": {\n      \"description\": \"Installation methods (bare-metal, Docker, installer), configuration, database migration, backup/restore, invoke task runner, and process management\",\n      \"files\": [\n        {\"path\": \"docs/start/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/start/install.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/docker.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/docker_install.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/bare_prod.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/bare_dev.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/config.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/start/installer.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/backup.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/migrate.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/advanced.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/invoke.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/processes.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/accounts.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/develop/architecture.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/develop/index.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"docs/start/index.md\",\n        \"docs/start/config.md\"\n      ],\n      \"related\": [\"settings-configuration\", \"user-authentication\", \"doc-build\"]\n    },\n    \"doc-build\": {\n      \"description\": \"MkDocs documentation build infrastructure: macro definitions, mkdocs hooks for release/RTD integration, schema extraction tooling, and CI validation\",\n      \"files\": [\n        {\"path\": \"main.py\", \"role\": \"macro-engine\"},\n        {\"path\": \"docs/hooks.py\", \"role\": \"mkdocs-hook\"},\n        {\"path\": \"extract_schema.py\", \"role\": \"schema-tool\"},\n        {\"path\": \"ci/check_mkdocs_config.py\", \"role\": \"ci\"},\n        {\"path\": \"__init__.py\", \"role\": \"package\"},\n        {\"path\": \"docs/__init__.py\", \"role\": \"package\"},\n        {\"path\": \"mkdocs.yml\", \"role\": \"config\"},\n        {\"path\": \"docs/develop/contributing.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/develop/devcontainer.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/develop/react-frontend.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/develop/roadmap.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"README.md\"\n      ],\n      \"related\": [\"rest-api\", \"reports-labels\", \"settings-configuration\"]\n    },\n    \"mobile-app\": {\n      \"description\": \"InvenTree companion mobile application: barcode scanning, part/stock browsing, purchase and sales order management, and settings\",\n      \"files\": [\n        {\"path\": \"docs/app/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/app/barcode.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/connect.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/navigation.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/part.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/stock.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/po.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/so.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/search.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/settings.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/translation.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/issues.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/privacy.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"docs/app/index.md\"\n      ],\n      \"related\": [\"barcodes\", \"part-management\", \"stock-management\", \"purchasing\", \"sales\"]\n    },\n    \"attachments-metadata\": {\n      \"description\": \"File attachments, custom metadata (extra fields), project codes, and custom state management across InvenTree entities\",\n      \"files\": [\n        {\"path\": \"docs/concepts/attachments.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/concepts/custom_states.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/concepts/project_codes.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/concepts/terminology.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/concepts/user_interface.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/metadata.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"docs/concepts/attachments.md\",\n        \"docs/concepts/terminology.md\"\n      ],\n      \"related\": [\"part-management\", \"stock-management\", \"manufacturing\", \"plugin-system\"]\n    }\n  },\n  \"file_index\": {\n    \"main.py\": [\"reports-labels\", \"settings-configuration\", \"doc-build\"],\n    \"extract_schema.py\": [\"rest-api\", \"doc-build\"],\n    \"docs/hooks.py\": [\"doc-build\"],\n    \"ci/check_mkdocs_config.py\": [\"doc-build\"],\n    \"__init__.py\": [\"doc-build\"],\n    \"docs/__init__.py\": [\"doc-build\"],\n    \"mkdocs.yml\": [\"doc-build\"],\n    \"README.md\": [\"doc-build\"],\n    \"docs/part/index.md\": [\"part-management\"],\n    \"docs/part/create.md\": [\"part-management\"],\n    \"docs/part/template.md\": [\"part-management\"],\n    \"docs/part/revision.md\": [\"part-management\"],\n    \"docs/part/trackable.md\": [\"part-management\"],\n    \"docs/part/virtual.md\": [\"part-management\"],\n    \"docs/part/views.md\": [\"part-management\"],\n    \"docs/part/pricing.md\": [\"part-management\"],\n    \"docs/part/stocktake.md\": [\"part-management\"],\n    \"docs/part/test.md\": [\"part-management\"],\n    \"docs/part/notification.md\": [\"part-management\"],\n    \"docs/concepts/parameters.md\": [\"part-management\"],\n    \"docs/concepts/pricing.md\": [\"part-management\"],\n    \"docs/concepts/units.md\": [\"part-management\"],\n    \"docs/concepts/custom_states.md\": [\"part-management\", \"attachments-metadata\"],\n    \"docs/stock/index.md\": [\"stock-management\"],\n    \"docs/stock/adjust.md\": [\"stock-management\"],\n    \"docs/stock/availability.md\": [\"stock-management\"],\n    \"docs/stock/expiry.md\": [\"stock-management\"],\n    \"docs/stock/owner.md\": [\"stock-management\"],\n    \"docs/stock/status.md\": [\"stock-management\"],\n    \"docs/stock/test.md\": [\"stock-management\"],\n    \"docs/stock/traceability.md\": [\"stock-management\"],\n    \"docs/stock/tracking.md\": [\"stock-management\"],\n    \"docs/manufacturing/index.md\": [\"manufacturing\"],\n    \"docs/manufacturing/build.md\": [\"manufacturing\"],\n    \"docs/manufacturing/bom.md\": [\"manufacturing\"],\n    \"docs/manufacturing/allocate.md\": [\"manufacturing\"],\n    \"docs/manufacturing/output.md\": [\"manufacturing\"],\n    \"docs/manufacturing/example.md\": [\"manufacturing\"],\n    \"docs/manufacturing/external.md\": [\"manufacturing\"],\n    \"docs/purchasing/index.md\": [\"purchasing\"],\n    \"docs/purchasing/purchase_order.md\": [\"purchasing\"],\n    \"docs/purchasing/supplier.md\": [\"purchasing\"],\n    \"docs/purchasing/manufacturer.md\": [\"purchasing\"],\n    \"docs/sales/index.md\": [\"sales\"],\n    \"docs/sales/sales_order.md\": [\"sales\"],\n    \"docs/sales/customer.md\": [\"sales\"],\n    \"docs/sales/return_order.md\": [\"sales\"],\n    \"docs/concepts/company.md\": [\"company-management\"],\n    \"docs/barcodes/index.md\": [\"barcodes\"],\n    \"docs/barcodes/internal.md\": [\"barcodes\"],\n    \"docs/barcodes/external.md\": [\"barcodes\"],\n    \"docs/barcodes/custom.md\": [\"barcodes\"],\n    \"docs/app/barcode.md\": [\"barcodes\", \"mobile-app\"],\n    \"docs/report/barcodes.md\": [\"barcodes\", \"reports-labels\"],\n    \"docs/plugins/mixins/barcode.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/builtin/barcode_digikey.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/builtin/barcode_index.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/builtin/barcode_lcsc.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/builtin/barcode_mouser.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/builtin/barcode_tme.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/builtin/inventree_barcode.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/index.md\": [\"plugin-system\"],\n    \"docs/plugins/install.md\": [\"plugin-system\"],\n    \"docs/plugins/develop.md\": [\"plugin-system\"],\n    \"docs/plugins/frontend.md\": [\"plugin-system\"],\n    \"docs/plugins/walkthrough.md\": [\"plugin-system\"],\n    \"docs/plugins/tags.md\": [\"plugin-system\"],\n    \"docs/plugins/metadata.md\": [\"plugin-system\"],\n    \"docs/plugins/creator.md\": [\"plugin-system\"],\n    \"docs/plugins/test.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/action.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/api.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/app.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/currency.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/event.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/export.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/icon.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/label.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/locate.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/machine.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/mail.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/navigation.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/notification.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/report.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/schedule.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/settings.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/supplier.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/transition.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/ui.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/urls.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/validation.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/index.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/auto_create_builds.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/auto_issue.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/bom_exporter.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/currency_exchange.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/email_notification.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/inventree_exporter.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/inventree_label_machine.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/inventree_label_sheet.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/inventree_label.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/parameter_exporter.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/part_notifications.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/slack_notification.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/stocktake_exporter.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/ui_notification.md\": [\"plugin-system\"],\n    \"docs/plugins/machines/label_printer.md\": [\"plugin-system\"],\n    \"docs/plugins/machines/overview.md\": [\"plugin-system\"],\n    \"docs/report/index.md\": [\"reports-labels\"],\n    \"docs/report/report.md\": [\"reports-labels\"],\n    \"docs/report/labels.md\": [\"reports-labels\"],\n    \"docs/report/context_variables.md\": [\"reports-labels\"],\n    \"docs/report/helpers.md\": [\"reports-labels\"],\n    \"docs/report/samples.md\": [\"reports-labels\"],\n    \"docs/report/template_editor.md\": [\"reports-labels\"],\n    \"docs/report/weasyprint.md\": [\"reports-labels\"],\n    \"docs/api/index.md\": [\"rest-api\"],\n    \"docs/api/schema.md\": [\"rest-api\"],\n    \"docs/api/browse.md\": [\"rest-api\"],\n    \"docs/api/bulk_delete.md\": [\"rest-api\"],\n    \"docs/api/download.md\": [\"rest-api\"],\n    \"docs/api/metadata.md\": [\"rest-api\", \"attachments-metadata\"],\n    \"docs/api/python/index.md\": [\"rest-api\"],\n    \"docs/api/python/examples.md\": [\"rest-api\"],\n    \"docs/api/python/currency.md\": [\"rest-api\", \"company-management\"],\n    \"docs/api/schema/auth.md\": [\"rest-api\", \"user-authentication\"],\n    \"docs/api/schema/background-task.md\": [\"rest-api\", \"settings-configuration\"],\n    \"docs/api/schema/barcode.md\": [\"barcodes\", \"rest-api\"],\n    \"docs/api/schema/bom.md\": [\"manufacturing\", \"rest-api\"],\n    \"docs/api/schema/build.md\": [\"manufacturing\", \"rest-api\"],\n    \"docs/api/schema/company.md\": [\"company-management\", \"rest-api\"],\n    \"docs/api/schema/general.md\": [\"rest-api\"],\n    \"docs/api/schema/label.md\": [\"reports-labels\", \"rest-api\"],\n    \"docs/api/schema/machine.md\": [\"plugin-system\", \"rest-api\"],\n    \"docs/api/schema/order.md\": [\"purchasing\", \"sales\", \"rest-api\"],\n    \"docs/api/schema/part.md\": [\"part-management\", \"rest-api\"],\n    \"docs/api/schema/plugins.md\": [\"plugin-system\", \"rest-api\"],\n    \"docs/api/schema/report.md\": [\"reports-labels\", \"rest-api\"],\n    \"docs/api/schema/settings.md\": [\"settings-configuration\", \"rest-api\"],\n    \"docs/api/schema/stock.md\": [\"stock-management\", \"rest-api\"],\n    \"docs/api/schema/user.md\": [\"user-authentication\", \"rest-api\"],\n    \"docs/settings/global.md\": [\"settings-configuration\"],\n    \"docs/settings/user.md\": [\"settings-configuration\"],\n    \"docs/settings/admin.md\": [\"settings-configuration\"],\n    \"docs/settings/email.md\": [\"settings-configuration\"],\n    \"docs/settings/tasks.md\": [\"settings-configuration\"],\n    \"docs/settings/logs.md\": [\"settings-configuration\"],\n    \"docs/settings/reference.md\": [\"settings-configuration\"],\n    \"docs/settings/error_codes.md\": [\"settings-configuration\"],\n    \"docs/settings/experimental.md\": [\"settings-configuration\"],\n    \"docs/settings/export.md\": [\"settings-configuration\"],\n    \"docs/settings/import.md\": [\"settings-configuration\"],\n    \"docs/settings/SSO.md\": [\"user-authentication\"],\n    \"docs/settings/MFA.md\": [\"user-authentication\"],\n    \"docs/settings/permissions.md\": [\"user-authentication\"],\n    \"docs/start/accounts.md\": [\"user-authentication\", \"getting-started\"],\n    \"docs/concepts/threat_model.md\": [\"user-authentication\"],\n    \"docs/start/index.md\": [\"getting-started\"],\n    \"docs/start/install.md\": [\"getting-started\"],\n    \"docs/start/docker.md\": [\"getting-started\"],\n    \"docs/start/docker_install.md\": [\"getting-started\"],\n    \"docs/start/bare_prod.md\": [\"getting-started\"],\n    \"docs/start/bare_dev.md\": [\"getting-started\"],\n    \"docs/start/config.md\": [\"getting-started\"],\n    \"docs/start/installer.md\": [\"getting-started\"],\n    \"docs/start/backup.md\": [\"getting-started\"],\n    \"docs/start/migrate.md\": [\"getting-started\"],\n    \"docs/start/advanced.md\": [\"getting-started\"],\n    \"docs/start/invoke.md\": [\"getting-started\"],\n    \"docs/start/processes.md\": [\"getting-started\"],\n    \"docs/develop/architecture.md\": [\"getting-started\"],\n    \"docs/develop/index.md\": [\"getting-started\"],\n    \"docs/develop/contributing.md\": [\"doc-build\"],\n    \"docs/develop/devcontainer.md\": [\"doc-build\"],\n    \"docs/develop/react-frontend.md\": [\"doc-build\"],\n    \"docs/develop/roadmap.md\": [\"doc-build\"],\n    \"docs/app/index.md\": [\"mobile-app\"],\n    \"docs/app/connect.md\": [\"mobile-app\"],\n    \"docs/app/navigation.md\": [\"mobile-app\"],\n    \"docs/app/part.md\": [\"mobile-app\"],\n    \"docs/app/stock.md\": [\"mobile-app\"],\n    \"docs/app/po.md\": [\"mobile-app\"],\n    \"docs/app/so.md\": [\"mobile-app\"],\n    \"docs/app/search.md\": [\"mobile-app\"],\n    \"docs/app/settings.md\": [\"mobile-app\"],\n    \"docs/app/translation.md\": [\"mobile-app\"],\n    \"docs/app/issues.md\": [\"mobile-app\"],\n    \"docs/app/privacy.md\": [\"mobile-app\"],\n    \"docs/concepts/attachments.md\": [\"attachments-metadata\"],\n    \"docs/concepts/project_codes.md\": [\"attachments-metadata\"],\n    \"docs/concepts/terminology.md\": [\"attachments-metadata\"],\n    \"docs/concepts/user_interface.md\": [\"attachments-metadata\"]\n  }\n}\n"
+          }
+        }
+      },
+      {
+        "index": 31,
+        "timestamp": 205.027,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01DkMEUd87g8BakGFkwjmCDV",
+          "content": "File created successfully at: /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/.concept-index.json",
+          "is_error": null
+        }
+      },
+      {
+        "index": 32,
+        "timestamp": 208.975,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "TodoWrite",
+          "input": {
+            "todos": [
+              {
+                "content": "Write .concept-index.json to repo root",
+                "activeForm": "Writing .concept-index.json to repo root",
+                "status": "completed"
+              },
+              {
+                "content": "Add @concept tags to Python source files",
+                "activeForm": "Adding @concept tags to Python source files",
+                "status": "in_progress"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "index": 33,
+        "timestamp": 208.981,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_017qYNRNLafg6Ps3HTtJWEEq",
+          "content": "Todos have been modified successfully. Ensure that you continue to use the todo list to track your progress. Please proceed with the current tasks if applicable",
+          "is_error": null
+        }
+      },
+      {
+        "index": 34,
+        "timestamp": 211.738,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now let me add `@concept` tags to the Python source files:"
+      },
+      {
+        "index": 35,
+        "timestamp": 212.398,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+            "limit": 5
+          }
+        }
+      },
+      {
+        "index": 36,
+        "timestamp": 212.922,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01XryvJPnuRCeEzKZFyn6LPx",
+          "content": "     1\u2192\"\"\"Main entry point for the documentation build process.\"\"\"\n     2\u2192\n     3\u2192import json\n     4\u2192import logging\n     5\u2192import os\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n",
+          "is_error": null
+        }
+      },
+      {
+        "index": 37,
+        "timestamp": 213.06,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py",
+            "limit": 5
+          }
+        }
+      },
+      {
+        "index": 38,
+        "timestamp": 213.642,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01H3GXByeXgzeZ79Awib2rMy",
+          "content": "     1\u2192\"\"\"Extract API schema and split into smaller subsections.\"\"\"\n     2\u2192\n     3\u2192import argparse\n     4\u2192import os\n     5\u2192import re\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n",
+          "is_error": null
+        }
+      },
+      {
+        "index": 39,
+        "timestamp": 213.827,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/hooks.py",
+            "limit": 5
+          }
+        }
+      },
+      {
+        "index": 40,
+        "timestamp": 213.843,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01NmJqmg1yLc2gRu4Z7mDsnm",
+          "content": "     1\u2192\"\"\"Custom mkdocs hooks, using the mkdocs-simple-hooks plugin.\"\"\"\n     2\u2192\n     3\u2192import json\n     4\u2192import os\n     5\u2192import re\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n",
+          "is_error": null
+        }
+      },
+      {
+        "index": 41,
+        "timestamp": 214.6,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/ci/check_mkdocs_config.py",
+            "limit": 5
+          }
+        }
+      },
+      {
+        "index": 42,
+        "timestamp": 214.626,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_015FYCWzQcU4Va286HyjKeab",
+          "content": "     1\u2192\"\"\"Check mkdocs.yml config file for errors.\"\"\"\n     2\u2192\n     3\u2192import os\n     4\u2192\n     5\u2192import yaml\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n",
+          "is_error": null
+        }
+      },
+      {
+        "index": 43,
+        "timestamp": 218.08,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+            "old_string": "\"\"\"Main entry point for the documentation build process.\"\"\"",
+            "new_string": "\"\"\"Main entry point for the documentation build process.\"\"\"\n# @concept: doc-build, reports-labels, settings-configuration\n# @docs: README.md, docs/report/index.md, docs/settings/global.md\n# @related: doc-build, rest-api, plugin-system"
+          }
+        }
+      },
+      {
+        "index": 44,
+        "timestamp": 218.166,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01M1EED3FDfJg5AgkELuM34t",
+          "content": "The file /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py has been updated successfully.",
+          "is_error": null
+        }
+      },
+      {
+        "index": 45,
+        "timestamp": 221.041,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py",
+            "old_string": "\"\"\"Extract API schema and split into smaller subsections.\"\"\"",
+            "new_string": "\"\"\"Extract API schema and split into smaller subsections.\"\"\"\n# @concept: rest-api, doc-build\n# @docs: docs/api/schema.md, docs/api/index.md\n# @related: rest-api, plugin-system"
+          }
+        }
+      },
+      {
+        "index": 46,
+        "timestamp": 221.053,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01GNRgTE4E7azLi17ja3a2CH",
+          "content": "The file /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py has been updated successfully.",
+          "is_error": null
+        }
+      },
+      {
+        "index": 47,
+        "timestamp": 225.316,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/hooks.py",
+            "old_string": "\"\"\"Custom mkdocs hooks, using the mkdocs-simple-hooks plugin.\"\"\"",
+            "new_string": "\"\"\"Custom mkdocs hooks, using the mkdocs-simple-hooks plugin.\"\"\"\n# @concept: doc-build\n# @docs: README.md\n# @related: settings-configuration, getting-started"
+          }
+        }
+      },
+      {
+        "index": 48,
+        "timestamp": 225.331,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01MrXmhBqRZbnUZRS7XnQ1S9",
+          "content": "The file /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/hooks.py has been updated successfully.",
+          "is_error": null
+        }
+      },
+      {
+        "index": 49,
+        "timestamp": 229.509,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/ci/check_mkdocs_config.py",
+            "old_string": "\"\"\"Check mkdocs.yml config file for errors.\"\"\"",
+            "new_string": "\"\"\"Check mkdocs.yml config file for errors.\"\"\"\n# @concept: doc-build\n# @docs: README.md\n# @related: getting-started"
+          }
+        }
+      },
+      {
+        "index": 50,
+        "timestamp": 229.519,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01FtTf9xkVUyHNohsG3EnYVF",
+          "content": "The file /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/ci/check_mkdocs_config.py has been updated successfully.",
+          "is_error": null
+        }
+      },
+      {
+        "index": 51,
+        "timestamp": 233.439,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now let me also add inline `@concept` tags to key cross-boundary functions in `main.py` and `extract_schema.py`:"
+      },
+      {
+        "index": 52,
+        "timestamp": 234.085,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+            "limit": 30,
+            "offset": 1
+          }
+        }
+      },
+      {
+        "index": 53,
+        "timestamp": 234.142,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01QvpHAF8ANDN9krbfxJVQ2m",
+          "content": "     1\u2192\"\"\"Main entry point for the documentation build process.\"\"\"\n     2\u2192# @concept: doc-build, reports-labels, settings-configuration\n     3\u2192# @docs: README.md, docs/report/index.md, docs/settings/global.md\n     4\u2192# @related: doc-build, rest-api, plugin-system\n     5\u2192\n     6\u2192import json\n     7\u2192import logging\n     8\u2192import os\n     9\u2192import subprocess\n    10\u2192import textwrap\n    11\u2192from pathlib import Path\n    12\u2192from typing import Literal, Optional\n    13\u2192\n    14\u2192import requests\n    15\u2192import ya...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 54,
+        "timestamp": 238.233,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now let me add inline `@concept` tags to cross-boundary functions in `main.py`:"
+      },
+      {
+        "index": 55,
+        "timestamp": 241.889,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+            "old_string": "    @env.macro\n    def templatefile(filename):",
+            "new_string": "    @env.macro\n    def templatefile(filename):  # @concept: reports-labels"
+          }
+        }
+      },
+      {
+        "index": 56,
+        "timestamp": 242.106,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_019ywTAjiyMtnhShWWcTAuib",
+          "content": "The file /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py has been updated successfully.",
+          "is_error": null
+        }
+      },
+      {
+        "index": 57,
+        "timestamp": 248.95,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+            "old_string": "    @env.macro\n    def globalsetting(key: str, short: bool = False, default: Optional[str] = None):",
+            "new_string": "    @env.macro\n    def globalsetting(key: str, short: bool = False, default: Optional[str] = None):  # @concept: settings-configuration"
+          }
+        }
+      },
+      {
+        "index": 58,
+        "timestamp": 248.956,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01Y6Mb2cUinqHmBb7WdTqeRh",
+          "content": "The file /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py has been updated successfully.",
+          "is_error": null
+        }
+      },
+      {
+        "index": 59,
+        "timestamp": 252.438,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+            "old_string": "    @env.macro\n    def usersetting(key: str, short: bool = False):",
+            "new_string": "    @env.macro\n    def usersetting(key: str, short: bool = False):  # @concept: settings-configuration"
+          }
+        }
+      },
+      {
+        "index": 60,
+        "timestamp": 252.446,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01UJhdPVa6BFspTUHH9BoBsZ",
+          "content": "The file /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py has been updated successfully.",
+          "is_error": null
+        }
+      },
+      {
+        "index": 61,
+        "timestamp": 255.991,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+            "old_string": "    @env.macro\n    def tags_and_filters():",
+            "new_string": "    @env.macro\n    def tags_and_filters():  # @concept: reports-labels, plugin-system"
+          }
+        }
+      },
+      {
+        "index": 62,
+        "timestamp": 256.0,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01MVr1kT2g57xoPiYdG3bREx",
+          "content": "The file /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py has been updated successfully.",
+          "is_error": null
+        }
+      },
+      {
+        "index": 63,
+        "timestamp": 259.883,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+            "old_string": "    @env.macro\n    def report_context(type_: Literal['models', 'base'], model: str):",
+            "new_string": "    @env.macro\n    def report_context(type_: Literal['models', 'base'], model: str):  # @concept: reports-labels"
+          }
+        }
+      },
+      {
+        "index": 64,
+        "timestamp": 259.89,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_016dtsMNzNtLde4Xb3bBK3Xc",
+          "content": "The file /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py has been updated successfully.",
+          "is_error": null
+        }
+      },
+      {
+        "index": 65,
+        "timestamp": 262.73,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now add inline tags to `extract_schema.py` for the key functions:"
+      },
+      {
+        "index": 66,
+        "timestamp": 264.024,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py",
+            "old_string": "def parse_api_file(filename: str):",
+            "new_string": "def parse_api_file(filename: str):  # @concept: rest-api"
+          }
+        }
+      },
+      {
+        "index": 67,
+        "timestamp": 264.066,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01H1jLhQtoWgPBcXWrzr3wyN",
+          "content": "The file /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py has been updated successfully.",
+          "is_error": null
+        }
+      },
+      {
+        "index": 68,
+        "timestamp": 267.239,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Edit",
+          "input": {
+            "replace_all": false,
+            "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py",
+            "old_string": "def generate_schema_file(key: str) -> None:",
+            "new_string": "def generate_schema_file(key: str) -> None:  # @concept: rest-api, doc-build"
+          }
+        }
+      },
+      {
+        "index": 69,
+        "timestamp": 267.245,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01S9wCPhk7jAGT6BVUj9Boqs",
+          "content": "The file /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py has been updated successfully.",
+          "is_error": null
+        }
+      },
+      {
+        "index": 70,
+        "timestamp": 269.543,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now let me verify the final output:"
+      },
+      {
+        "index": 71,
+        "timestamp": 272.701,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "python3 -c \"\nimport json\nwith open('/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/.concept-index.json') as f:\n    data = json.load(f)\nprint('Version:', data['version'])\nprint('Strategy:', data['strategy'])\nprint('Concepts:', sorted(data['concepts'].keys()))\nprint('Total concepts:', len(data['concepts']))\nprint('Total files in file_index:', len(data['file_index']))\n# Verify all concept files are in file_index\nall_concept_files = set()\nfor c, v in data['concepts'].items():\n    for f in v['files']:\n        all_concept_files.add(f['path'])\nmissing = all_concept_files - set(data['file_index'].keys())\nprint('Files in concepts but missing from file_index:', missing if missing else 'None')\n\"\n",
+            "description": "Validate concept index JSON"
+          }
+        }
+      },
+      {
+        "index": 72,
+        "timestamp": 272.828,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01QDiK5iZDBk761Bdcbm9hqf",
+          "content": "Version: 2\nStrategy: top_down\nConcepts: ['attachments-metadata', 'barcodes', 'company-management', 'doc-build', 'getting-started', 'manufacturing', 'mobile-app', 'part-management', 'plugin-system', 'purchasing', 'reports-labels', 'rest-api', 'sales', 'settings-configuration', 'stock-management', 'user-authentication']\nTotal concepts: 16\nTotal files in file_index: 192\nFiles in concepts but missing from file_index: None",
+          "is_error": false
+        }
+      },
+      {
+        "index": 73,
+        "timestamp": 277.474,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Bash",
+          "input": {
+            "command": "head -8 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py && echo \"---\" && head -8 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py && echo \"---\" && head -8 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/hooks.py && echo \"---\" && head -8 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/ci/check_mkdocs_config.py",
+            "description": "Verify @concept tags in all Python files"
+          }
+        }
+      },
+      {
+        "index": 74,
+        "timestamp": 277.591,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_012XkKFWKFzwWFNWKsWUYJbQ",
+          "content": "\"\"\"Main entry point for the documentation build process.\"\"\"\n# @concept: doc-build, reports-labels, settings-configuration\n# @docs: README.md, docs/report/index.md, docs/settings/global.md\n# @related: doc-build, rest-api, plugin-system\n\nimport json\nimport logging\nimport os\n---\n\"\"\"Extract API schema and split into smaller subsections.\"\"\"\n# @concept: rest-api, doc-build\n# @docs: docs/api/schema.md, docs/api/index.md\n# @related: rest-api, plugin-system\n\nimport argparse\nimport os\nimport re\n---\n\"\"\"Cus...[truncated]",
+          "is_error": false
+        }
+      },
+      {
+        "index": 75,
+        "timestamp": 281.93,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "TodoWrite",
+          "input": {
+            "todos": [
+              {
+                "content": "Write .concept-index.json to repo root",
+                "activeForm": "Writing .concept-index.json to repo root",
+                "status": "completed"
+              },
+              {
+                "content": "Add @concept tags to Python source files",
+                "activeForm": "Adding @concept tags to Python source files",
+                "status": "completed"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "index": 76,
+        "timestamp": 281.967,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01X4wFCUp7niFckaER6y5vKJ",
+          "content": "Todos have been modified successfully. Ensure that you continue to use the todo list to track your progress. Please proceed with the current tasks if applicable",
+          "is_error": null
+        }
+      },
+      {
+        "index": 77,
+        "timestamp": 294.73,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "The concept index is complete. Here's a summary of what was built:\n\n## Results\n\n### `.concept-index.json` (repo root)\n- **16 domain concepts** identified across the InvenTree documentation repo\n- **192 files** indexed in the reverse lookup `file_index`\n- Zero missing files (all concept-file entries appear in `file_index`)\n\n### Concepts defined:\n\n| Concept | Description |\n|---|---|\n| `part-management` | Core Part catalog, categories, templates, parameters, pricing |\n| `stock-management` | Stock items, locations, adjustments, traceability, tracking |\n| `manufacturing` | Build orders, BOM, stock allocation, external manufacturing |\n| `purchasing` | Purchase orders, suppliers, manufacturer management |\n| `sales` | Sales orders, customers, return orders (RMA) |\n| `company-management` | Company profiles, contacts, currency handling |\n| `barcodes` | Barcode scanning (internal/external), custom barcode plugins |\n| `plugin-system` | Plugin architecture, 22 mixin interfaces, builtin plugins |\n| `reports-labels` | HTML/PDF report & label templates, WeasyPrint, context vars |\n| `rest-api` | REST API endpoints, OpenAPI schema extraction tool |\n| `settings-configuration` | Global/user settings, email, tasks, import/export |\n| `user-authentication` | SSO, MFA, permissions, API token auth |\n| `getting-started` | Installation (bare-metal, Docker), config, backup, migration |\n| `doc-build` | MkDocs build infrastructure, macros, hooks, CI validation |\n| `mobile-app` | Companion mobile app (barcode, parts, stock, orders) |\n| `attachments-metadata` | File attachments, custom metadata, project codes, terminology |\n\n### `@concept` tags added to all 4 Python source files:\n- `main.py` \u2014 tagged `doc-build, reports-labels, settings-configuration` with inline tags on `templatefile`, `globalsetting`, `usersetting`, `tags_and_filters`, `report_context`\n- `extract_schema.py` \u2014 tagged `rest-api, doc-build` with inline tags on `parse_api_file`, `generate_schema_file`\n- `docs/hooks.py` \u2014 tagged `doc-build`\n- `ci/check_mkdocs_config.py` \u2014 tagged `doc-build`"
+      }
+    ],
+    "tool_events": [
+      {
+        "index": 0,
+        "timestamp": 5.679,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs && echo \"---\" && cat /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/README.md 2>/dev/null || true",
+          "description": "List root files and read README"
+        },
+        "file_path": null
+      },
+      {
+        "index": 1,
+        "timestamp": 13.386,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/ | head -40",
+          "description": "List docs subdirectory"
+        },
+        "file_path": null
+      },
+      {
+        "index": 2,
+        "timestamp": 14.06,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "find /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs -name \"*.py\" | head -20",
+          "description": "Find Python source files"
+        },
+        "file_path": null
+      },
+      {
+        "index": 3,
+        "timestamp": 17.976,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "find /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs -name \"*.md\" | sort | head -80",
+          "description": "Find all markdown files in docs"
+        },
+        "file_path": null
+      },
+      {
+        "index": 4,
+        "timestamp": 19.328,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/part/ && ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/stock/ && ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/api/",
+          "description": "Explore key docs directories"
+        },
+        "file_path": null
+      },
+      {
+        "index": 5,
+        "timestamp": 23.814,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "find /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs -name \"*.md\" | sort | tail -80",
+          "description": "Find remaining markdown files"
+        },
+        "file_path": null
+      },
+      {
+        "index": 6,
+        "timestamp": 25.025,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cat /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py && echo \"---\" && cat /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py",
+          "description": "Read main Python files"
+        },
+        "file_path": null
+      },
+      {
+        "index": 7,
+        "timestamp": 35.242,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/plugins/ && ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/purchasing/ && ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/settings/",
+          "description": "List plugins, purchasing, settings docs"
+        },
+        "file_path": null
+      },
+      {
+        "index": 8,
+        "timestamp": 36.839,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cat /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/hooks.py && echo \"---\" && cat /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/ci/check_mkdocs_config.py",
+          "description": "Read hooks.py and CI check script"
+        },
+        "file_path": null
+      },
+      {
+        "index": 9,
+        "timestamp": 55.261,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/plugins/mixins/ && ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/plugins/builtin/ && ls /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/plugins/machines/",
+          "description": "List plugin subdirectories"
+        },
+        "file_path": null
+      },
+      {
+        "index": 10,
+        "timestamp": 56.051,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "find /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs -name \"*.py\" -o -name \"*.ts\" -o -name \"*.tsx\" -o -name \"*.js\" -o -name \"*.jsx\" | sort",
+          "description": "Find all source code files"
+        },
+        "file_path": null
+      },
+      {
+        "index": 11,
+        "timestamp": 82.994,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "head -30 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/part/index.md && echo \"---\" && head -30 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/stock/index.md",
+          "description": "Read key index files for part and stock"
+        },
+        "file_path": null
+      },
+      {
+        "index": 12,
+        "timestamp": 84.207,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "head -20 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/manufacturing/index.md && echo \"---\" && head -20 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/plugins/index.md && echo \"---\" && head -20 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/report/index.md",
+          "description": "Read manufacturing, plugins, report index files"
+        },
+        "file_path": null
+      },
+      {
+        "index": 13,
+        "timestamp": 114.602,
+        "tool_name": "TodoWrite",
+        "tool_input": {
+          "todos": [
+            {
+              "content": "Write .concept-index.json to repo root",
+              "activeForm": "Writing .concept-index.json to repo root",
+              "status": "in_progress"
+            },
+            {
+              "content": "Add @concept tags to Python source files",
+              "activeForm": "Adding @concept tags to Python source files",
+              "status": "pending"
+            }
+          ]
+        },
+        "file_path": null
+      },
+      {
+        "index": 14,
+        "timestamp": 204.572,
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/.concept-index.json",
+          "content": "{\n  \"version\": 2,\n  \"strategy\": \"top_down\",\n  \"generated_at\": \"2026-02-27T00:00:00Z\",\n  \"concepts\": {\n    \"part-management\": {\n      \"description\": \"Core Part catalog: part definitions, categories, templates, parameters, revisions, pricing, trackable/virtual variants, stocktake, and test templates\",\n      \"files\": [\n        {\"path\": \"docs/part/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/part/create.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/template.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/revision.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/trackable.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/virtual.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/views.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/pricing.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/stocktake.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/test.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/part/notification.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/concepts/parameters.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/concepts/pricing.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/concepts/units.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/concepts/custom_states.md\", \"role\": \"concept\"}\n      ],\n      \"docs\": [\n        \"docs/part/index.md\",\n        \"docs/concepts/parameters.md\",\n        \"docs/concepts/pricing.md\"\n      ],\n      \"related\": [\"stock-management\", \"manufacturing\", \"barcodes\", \"reports-labels\"]\n    },\n    \"stock-management\": {\n      \"description\": \"Stock items, locations, adjustments, availability, expiry, ownership, status, traceability, and stock-movement tracking\",\n      \"files\": [\n        {\"path\": \"docs/stock/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/stock/adjust.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/availability.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/expiry.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/owner.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/status.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/test.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/traceability.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/stock/tracking.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"docs/stock/index.md\",\n        \"docs/stock/traceability.md\"\n      ],\n      \"related\": [\"part-management\", \"manufacturing\", \"barcodes\", \"reports-labels\"]\n    },\n    \"manufacturing\": {\n      \"description\": \"Build orders, Bill of Materials (BOM), stock allocation for builds, build outputs, and external manufacturing workflows\",\n      \"files\": [\n        {\"path\": \"docs/manufacturing/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/manufacturing/build.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/manufacturing/bom.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/manufacturing/allocate.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/manufacturing/output.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/manufacturing/example.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/manufacturing/external.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/bom.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/build.md\", \"role\": \"api-schema\"}\n      ],\n      \"docs\": [\n        \"docs/manufacturing/index.md\",\n        \"docs/manufacturing/bom.md\"\n      ],\n      \"related\": [\"part-management\", \"stock-management\", \"purchasing\"]\n    },\n    \"purchasing\": {\n      \"description\": \"Purchase orders, supplier management, manufacturer management, and supplier parts\",\n      \"files\": [\n        {\"path\": \"docs/purchasing/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/purchasing/purchase_order.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/purchasing/supplier.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/purchasing/manufacturer.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/order.md\", \"role\": \"api-schema\"}\n      ],\n      \"docs\": [\n        \"docs/purchasing/index.md\",\n        \"docs/purchasing/purchase_order.md\"\n      ],\n      \"related\": [\"company-management\", \"stock-management\", \"part-management\"]\n    },\n    \"sales\": {\n      \"description\": \"Sales orders, customer management, and return order (RMA) handling\",\n      \"files\": [\n        {\"path\": \"docs/sales/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/sales/sales_order.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/sales/customer.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/sales/return_order.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/order.md\", \"role\": \"api-schema\"}\n      ],\n      \"docs\": [\n        \"docs/sales/index.md\",\n        \"docs/sales/sales_order.md\"\n      ],\n      \"related\": [\"company-management\", \"stock-management\", \"part-management\"]\n    },\n    \"company-management\": {\n      \"description\": \"Company profiles (suppliers, customers, manufacturers), contacts, addresses, and currency handling\",\n      \"files\": [\n        {\"path\": \"docs/concepts/company.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/api/schema/company.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/python/currency.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"docs/concepts/company.md\"\n      ],\n      \"related\": [\"purchasing\", \"sales\", \"part-management\"]\n    },\n    \"barcodes\": {\n      \"description\": \"Barcode scanning (internal and external formats), custom barcode plugins, and barcode label printing\",\n      \"files\": [\n        {\"path\": \"docs/barcodes/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/barcodes/internal.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/barcodes/external.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/barcodes/custom.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/barcode.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/barcode.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/plugins/mixins/barcode.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/builtin/barcode_digikey.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/barcode_index.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/barcode_lcsc.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/barcode_mouser.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/barcode_tme.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/inventree_barcode.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/report/barcodes.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"docs/barcodes/index.md\",\n        \"docs/barcodes/internal.md\"\n      ],\n      \"related\": [\"reports-labels\", \"plugin-system\", \"stock-management\"]\n    },\n    \"plugin-system\": {\n      \"description\": \"Plugin architecture, mixin interfaces, plugin installation/development, builtin plugins, frontend plugins, and machine integrations\",\n      \"files\": [\n        {\"path\": \"docs/plugins/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/plugins/install.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/develop.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/frontend.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/walkthrough.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/tags.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/metadata.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/creator.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/test.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/mixins/action.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/api.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/app.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/barcode.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/currency.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/event.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/export.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/icon.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/label.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/locate.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/machine.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/mail.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/navigation.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/notification.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/report.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/schedule.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/settings.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/supplier.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/transition.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/ui.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/urls.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/mixins/validation.md\", \"role\": \"api\"},\n        {\"path\": \"docs/plugins/builtin/index.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/auto_create_builds.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/auto_issue.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/bom_exporter.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/currency_exchange.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/email_notification.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/inventree_exporter.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/inventree_label_machine.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/inventree_label_sheet.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/inventree_label.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/parameter_exporter.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/part_notifications.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/slack_notification.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/stocktake_exporter.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/builtin/ui_notification.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/machines/label_printer.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/plugins/machines/overview.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/machine.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/plugins.md\", \"role\": \"api-schema\"}\n      ],\n      \"docs\": [\n        \"docs/plugins/index.md\",\n        \"docs/plugins/develop.md\",\n        \"docs/plugins/install.md\"\n      ],\n      \"related\": [\"reports-labels\", \"barcodes\", \"settings-configuration\", \"rest-api\"]\n    },\n    \"reports-labels\": {\n      \"description\": \"HTML/PDF report and label template generation, template editor, WeasyPrint rendering, context variables, helper tags, and label printing via plugins\",\n      \"files\": [\n        {\"path\": \"docs/report/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/report/report.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/report/labels.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/report/context_variables.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/report/helpers.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/report/barcodes.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/report/samples.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/report/template_editor.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/report/weasyprint.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/report.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/label.md\", \"role\": \"api-schema\"},\n        {\"path\": \"main.py\", \"role\": \"macro\"}\n      ],\n      \"docs\": [\n        \"docs/report/index.md\",\n        \"docs/report/context_variables.md\"\n      ],\n      \"related\": [\"plugin-system\", \"barcodes\", \"part-management\", \"stock-management\"]\n    },\n    \"rest-api\": {\n      \"description\": \"REST API endpoints, OpenAPI schema generation and splitting, API authentication, browsable API, bulk operations, and metadata endpoints\",\n      \"files\": [\n        {\"path\": \"docs/api/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/api/schema.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/api/browse.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/bulk_delete.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/download.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/metadata.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/python/index.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/python/examples.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/python/currency.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/auth.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/background-task.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/general.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/user.md\", \"role\": \"api-schema\"},\n        {\"path\": \"extract_schema.py\", \"role\": \"tool\"}\n      ],\n      \"docs\": [\n        \"docs/api/index.md\",\n        \"docs/api/schema.md\"\n      ],\n      \"related\": [\"user-authentication\", \"plugin-system\", \"settings-configuration\"]\n    },\n    \"settings-configuration\": {\n      \"description\": \"Global and per-user settings management, admin panel, email configuration, background tasks, error codes, data import/export, and experimental features\",\n      \"files\": [\n        {\"path\": \"docs/settings/global.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/settings/user.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/settings/admin.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/email.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/tasks.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/logs.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/reference.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/settings/error_codes.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/settings/experimental.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/export.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/import.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/settings.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/background-task.md\", \"role\": \"api-schema\"},\n        {\"path\": \"main.py\", \"role\": \"macro\"}\n      ],\n      \"docs\": [\n        \"docs/settings/global.md\",\n        \"docs/settings/reference.md\"\n      ],\n      \"related\": [\"user-authentication\", \"plugin-system\", \"rest-api\"]\n    },\n    \"user-authentication\": {\n      \"description\": \"User accounts, permissions and roles, Single Sign-On (SSO), Multi-Factor Authentication (MFA), and API token authentication\",\n      \"files\": [\n        {\"path\": \"docs/settings/SSO.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/MFA.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/settings/permissions.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/accounts.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/schema/auth.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/api/schema/user.md\", \"role\": \"api-schema\"},\n        {\"path\": \"docs/concepts/threat_model.md\", \"role\": \"concept\"}\n      ],\n      \"docs\": [\n        \"docs/settings/permissions.md\",\n        \"docs/settings/SSO.md\",\n        \"docs/settings/MFA.md\"\n      ],\n      \"related\": [\"settings-configuration\", \"rest-api\"]\n    },\n    \"getting-started\": {\n      \"description\": \"Installation methods (bare-metal, Docker, installer), configuration, database migration, backup/restore, invoke task runner, and process management\",\n      \"files\": [\n        {\"path\": \"docs/start/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/start/install.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/docker.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/docker_install.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/bare_prod.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/bare_dev.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/config.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/start/installer.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/backup.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/migrate.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/advanced.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/invoke.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/processes.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/start/accounts.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/develop/architecture.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/develop/index.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"docs/start/index.md\",\n        \"docs/start/config.md\"\n      ],\n      \"related\": [\"settings-configuration\", \"user-authentication\", \"doc-build\"]\n    },\n    \"doc-build\": {\n      \"description\": \"MkDocs documentation build infrastructure: macro definitions, mkdocs hooks for release/RTD integration, schema extraction tooling, and CI validation\",\n      \"files\": [\n        {\"path\": \"main.py\", \"role\": \"macro-engine\"},\n        {\"path\": \"docs/hooks.py\", \"role\": \"mkdocs-hook\"},\n        {\"path\": \"extract_schema.py\", \"role\": \"schema-tool\"},\n        {\"path\": \"ci/check_mkdocs_config.py\", \"role\": \"ci\"},\n        {\"path\": \"__init__.py\", \"role\": \"package\"},\n        {\"path\": \"docs/__init__.py\", \"role\": \"package\"},\n        {\"path\": \"mkdocs.yml\", \"role\": \"config\"},\n        {\"path\": \"docs/develop/contributing.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/develop/devcontainer.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/develop/react-frontend.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/develop/roadmap.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"README.md\"\n      ],\n      \"related\": [\"rest-api\", \"reports-labels\", \"settings-configuration\"]\n    },\n    \"mobile-app\": {\n      \"description\": \"InvenTree companion mobile application: barcode scanning, part/stock browsing, purchase and sales order management, and settings\",\n      \"files\": [\n        {\"path\": \"docs/app/index.md\", \"role\": \"overview\"},\n        {\"path\": \"docs/app/barcode.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/connect.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/navigation.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/part.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/stock.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/po.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/so.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/search.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/settings.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/translation.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/issues.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/app/privacy.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"docs/app/index.md\"\n      ],\n      \"related\": [\"barcodes\", \"part-management\", \"stock-management\", \"purchasing\", \"sales\"]\n    },\n    \"attachments-metadata\": {\n      \"description\": \"File attachments, custom metadata (extra fields), project codes, and custom state management across InvenTree entities\",\n      \"files\": [\n        {\"path\": \"docs/concepts/attachments.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/concepts/custom_states.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/concepts/project_codes.md\", \"role\": \"concept\"},\n        {\"path\": \"docs/concepts/terminology.md\", \"role\": \"reference\"},\n        {\"path\": \"docs/concepts/user_interface.md\", \"role\": \"guide\"},\n        {\"path\": \"docs/api/metadata.md\", \"role\": \"guide\"}\n      ],\n      \"docs\": [\n        \"docs/concepts/attachments.md\",\n        \"docs/concepts/terminology.md\"\n      ],\n      \"related\": [\"part-management\", \"stock-management\", \"manufacturing\", \"plugin-system\"]\n    }\n  },\n  \"file_index\": {\n    \"main.py\": [\"reports-labels\", \"settings-configuration\", \"doc-build\"],\n    \"extract_schema.py\": [\"rest-api\", \"doc-build\"],\n    \"docs/hooks.py\": [\"doc-build\"],\n    \"ci/check_mkdocs_config.py\": [\"doc-build\"],\n    \"__init__.py\": [\"doc-build\"],\n    \"docs/__init__.py\": [\"doc-build\"],\n    \"mkdocs.yml\": [\"doc-build\"],\n    \"README.md\": [\"doc-build\"],\n    \"docs/part/index.md\": [\"part-management\"],\n    \"docs/part/create.md\": [\"part-management\"],\n    \"docs/part/template.md\": [\"part-management\"],\n    \"docs/part/revision.md\": [\"part-management\"],\n    \"docs/part/trackable.md\": [\"part-management\"],\n    \"docs/part/virtual.md\": [\"part-management\"],\n    \"docs/part/views.md\": [\"part-management\"],\n    \"docs/part/pricing.md\": [\"part-management\"],\n    \"docs/part/stocktake.md\": [\"part-management\"],\n    \"docs/part/test.md\": [\"part-management\"],\n    \"docs/part/notification.md\": [\"part-management\"],\n    \"docs/concepts/parameters.md\": [\"part-management\"],\n    \"docs/concepts/pricing.md\": [\"part-management\"],\n    \"docs/concepts/units.md\": [\"part-management\"],\n    \"docs/concepts/custom_states.md\": [\"part-management\", \"attachments-metadata\"],\n    \"docs/stock/index.md\": [\"stock-management\"],\n    \"docs/stock/adjust.md\": [\"stock-management\"],\n    \"docs/stock/availability.md\": [\"stock-management\"],\n    \"docs/stock/expiry.md\": [\"stock-management\"],\n    \"docs/stock/owner.md\": [\"stock-management\"],\n    \"docs/stock/status.md\": [\"stock-management\"],\n    \"docs/stock/test.md\": [\"stock-management\"],\n    \"docs/stock/traceability.md\": [\"stock-management\"],\n    \"docs/stock/tracking.md\": [\"stock-management\"],\n    \"docs/manufacturing/index.md\": [\"manufacturing\"],\n    \"docs/manufacturing/build.md\": [\"manufacturing\"],\n    \"docs/manufacturing/bom.md\": [\"manufacturing\"],\n    \"docs/manufacturing/allocate.md\": [\"manufacturing\"],\n    \"docs/manufacturing/output.md\": [\"manufacturing\"],\n    \"docs/manufacturing/example.md\": [\"manufacturing\"],\n    \"docs/manufacturing/external.md\": [\"manufacturing\"],\n    \"docs/purchasing/index.md\": [\"purchasing\"],\n    \"docs/purchasing/purchase_order.md\": [\"purchasing\"],\n    \"docs/purchasing/supplier.md\": [\"purchasing\"],\n    \"docs/purchasing/manufacturer.md\": [\"purchasing\"],\n    \"docs/sales/index.md\": [\"sales\"],\n    \"docs/sales/sales_order.md\": [\"sales\"],\n    \"docs/sales/customer.md\": [\"sales\"],\n    \"docs/sales/return_order.md\": [\"sales\"],\n    \"docs/concepts/company.md\": [\"company-management\"],\n    \"docs/barcodes/index.md\": [\"barcodes\"],\n    \"docs/barcodes/internal.md\": [\"barcodes\"],\n    \"docs/barcodes/external.md\": [\"barcodes\"],\n    \"docs/barcodes/custom.md\": [\"barcodes\"],\n    \"docs/app/barcode.md\": [\"barcodes\", \"mobile-app\"],\n    \"docs/report/barcodes.md\": [\"barcodes\", \"reports-labels\"],\n    \"docs/plugins/mixins/barcode.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/builtin/barcode_digikey.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/builtin/barcode_index.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/builtin/barcode_lcsc.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/builtin/barcode_mouser.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/builtin/barcode_tme.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/builtin/inventree_barcode.md\": [\"barcodes\", \"plugin-system\"],\n    \"docs/plugins/index.md\": [\"plugin-system\"],\n    \"docs/plugins/install.md\": [\"plugin-system\"],\n    \"docs/plugins/develop.md\": [\"plugin-system\"],\n    \"docs/plugins/frontend.md\": [\"plugin-system\"],\n    \"docs/plugins/walkthrough.md\": [\"plugin-system\"],\n    \"docs/plugins/tags.md\": [\"plugin-system\"],\n    \"docs/plugins/metadata.md\": [\"plugin-system\"],\n    \"docs/plugins/creator.md\": [\"plugin-system\"],\n    \"docs/plugins/test.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/action.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/api.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/app.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/currency.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/event.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/export.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/icon.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/label.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/locate.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/machine.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/mail.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/navigation.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/notification.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/report.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/schedule.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/settings.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/supplier.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/transition.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/ui.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/urls.md\": [\"plugin-system\"],\n    \"docs/plugins/mixins/validation.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/index.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/auto_create_builds.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/auto_issue.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/bom_exporter.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/currency_exchange.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/email_notification.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/inventree_exporter.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/inventree_label_machine.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/inventree_label_sheet.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/inventree_label.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/parameter_exporter.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/part_notifications.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/slack_notification.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/stocktake_exporter.md\": [\"plugin-system\"],\n    \"docs/plugins/builtin/ui_notification.md\": [\"plugin-system\"],\n    \"docs/plugins/machines/label_printer.md\": [\"plugin-system\"],\n    \"docs/plugins/machines/overview.md\": [\"plugin-system\"],\n    \"docs/report/index.md\": [\"reports-labels\"],\n    \"docs/report/report.md\": [\"reports-labels\"],\n    \"docs/report/labels.md\": [\"reports-labels\"],\n    \"docs/report/context_variables.md\": [\"reports-labels\"],\n    \"docs/report/helpers.md\": [\"reports-labels\"],\n    \"docs/report/samples.md\": [\"reports-labels\"],\n    \"docs/report/template_editor.md\": [\"reports-labels\"],\n    \"docs/report/weasyprint.md\": [\"reports-labels\"],\n    \"docs/api/index.md\": [\"rest-api\"],\n    \"docs/api/schema.md\": [\"rest-api\"],\n    \"docs/api/browse.md\": [\"rest-api\"],\n    \"docs/api/bulk_delete.md\": [\"rest-api\"],\n    \"docs/api/download.md\": [\"rest-api\"],\n    \"docs/api/metadata.md\": [\"rest-api\", \"attachments-metadata\"],\n    \"docs/api/python/index.md\": [\"rest-api\"],\n    \"docs/api/python/examples.md\": [\"rest-api\"],\n    \"docs/api/python/currency.md\": [\"rest-api\", \"company-management\"],\n    \"docs/api/schema/auth.md\": [\"rest-api\", \"user-authentication\"],\n    \"docs/api/schema/background-task.md\": [\"rest-api\", \"settings-configuration\"],\n    \"docs/api/schema/barcode.md\": [\"barcodes\", \"rest-api\"],\n    \"docs/api/schema/bom.md\": [\"manufacturing\", \"rest-api\"],\n    \"docs/api/schema/build.md\": [\"manufacturing\", \"rest-api\"],\n    \"docs/api/schema/company.md\": [\"company-management\", \"rest-api\"],\n    \"docs/api/schema/general.md\": [\"rest-api\"],\n    \"docs/api/schema/label.md\": [\"reports-labels\", \"rest-api\"],\n    \"docs/api/schema/machine.md\": [\"plugin-system\", \"rest-api\"],\n    \"docs/api/schema/order.md\": [\"purchasing\", \"sales\", \"rest-api\"],\n    \"docs/api/schema/part.md\": [\"part-management\", \"rest-api\"],\n    \"docs/api/schema/plugins.md\": [\"plugin-system\", \"rest-api\"],\n    \"docs/api/schema/report.md\": [\"reports-labels\", \"rest-api\"],\n    \"docs/api/schema/settings.md\": [\"settings-configuration\", \"rest-api\"],\n    \"docs/api/schema/stock.md\": [\"stock-management\", \"rest-api\"],\n    \"docs/api/schema/user.md\": [\"user-authentication\", \"rest-api\"],\n    \"docs/settings/global.md\": [\"settings-configuration\"],\n    \"docs/settings/user.md\": [\"settings-configuration\"],\n    \"docs/settings/admin.md\": [\"settings-configuration\"],\n    \"docs/settings/email.md\": [\"settings-configuration\"],\n    \"docs/settings/tasks.md\": [\"settings-configuration\"],\n    \"docs/settings/logs.md\": [\"settings-configuration\"],\n    \"docs/settings/reference.md\": [\"settings-configuration\"],\n    \"docs/settings/error_codes.md\": [\"settings-configuration\"],\n    \"docs/settings/experimental.md\": [\"settings-configuration\"],\n    \"docs/settings/export.md\": [\"settings-configuration\"],\n    \"docs/settings/import.md\": [\"settings-configuration\"],\n    \"docs/settings/SSO.md\": [\"user-authentication\"],\n    \"docs/settings/MFA.md\": [\"user-authentication\"],\n    \"docs/settings/permissions.md\": [\"user-authentication\"],\n    \"docs/start/accounts.md\": [\"user-authentication\", \"getting-started\"],\n    \"docs/concepts/threat_model.md\": [\"user-authentication\"],\n    \"docs/start/index.md\": [\"getting-started\"],\n    \"docs/start/install.md\": [\"getting-started\"],\n    \"docs/start/docker.md\": [\"getting-started\"],\n    \"docs/start/docker_install.md\": [\"getting-started\"],\n    \"docs/start/bare_prod.md\": [\"getting-started\"],\n    \"docs/start/bare_dev.md\": [\"getting-started\"],\n    \"docs/start/config.md\": [\"getting-started\"],\n    \"docs/start/installer.md\": [\"getting-started\"],\n    \"docs/start/backup.md\": [\"getting-started\"],\n    \"docs/start/migrate.md\": [\"getting-started\"],\n    \"docs/start/advanced.md\": [\"getting-started\"],\n    \"docs/start/invoke.md\": [\"getting-started\"],\n    \"docs/start/processes.md\": [\"getting-started\"],\n    \"docs/develop/architecture.md\": [\"getting-started\"],\n    \"docs/develop/index.md\": [\"getting-started\"],\n    \"docs/develop/contributing.md\": [\"doc-build\"],\n    \"docs/develop/devcontainer.md\": [\"doc-build\"],\n    \"docs/develop/react-frontend.md\": [\"doc-build\"],\n    \"docs/develop/roadmap.md\": [\"doc-build\"],\n    \"docs/app/index.md\": [\"mobile-app\"],\n    \"docs/app/connect.md\": [\"mobile-app\"],\n    \"docs/app/navigation.md\": [\"mobile-app\"],\n    \"docs/app/part.md\": [\"mobile-app\"],\n    \"docs/app/stock.md\": [\"mobile-app\"],\n    \"docs/app/po.md\": [\"mobile-app\"],\n    \"docs/app/so.md\": [\"mobile-app\"],\n    \"docs/app/search.md\": [\"mobile-app\"],\n    \"docs/app/settings.md\": [\"mobile-app\"],\n    \"docs/app/translation.md\": [\"mobile-app\"],\n    \"docs/app/issues.md\": [\"mobile-app\"],\n    \"docs/app/privacy.md\": [\"mobile-app\"],\n    \"docs/concepts/attachments.md\": [\"attachments-metadata\"],\n    \"docs/concepts/project_codes.md\": [\"attachments-metadata\"],\n    \"docs/concepts/terminology.md\": [\"attachments-metadata\"],\n    \"docs/concepts/user_interface.md\": [\"attachments-metadata\"]\n  }\n}\n"
+        },
+        "file_path": "docs/.concept-index.json"
+      },
+      {
+        "index": 15,
+        "timestamp": 208.975,
+        "tool_name": "TodoWrite",
+        "tool_input": {
+          "todos": [
+            {
+              "content": "Write .concept-index.json to repo root",
+              "activeForm": "Writing .concept-index.json to repo root",
+              "status": "completed"
+            },
+            {
+              "content": "Add @concept tags to Python source files",
+              "activeForm": "Adding @concept tags to Python source files",
+              "status": "in_progress"
+            }
+          ]
+        },
+        "file_path": null
+      },
+      {
+        "index": 16,
+        "timestamp": 212.398,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+          "limit": 5
+        },
+        "file_path": "docs/main.py"
+      },
+      {
+        "index": 17,
+        "timestamp": 213.06,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py",
+          "limit": 5
+        },
+        "file_path": "docs/extract_schema.py"
+      },
+      {
+        "index": 18,
+        "timestamp": 213.827,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/hooks.py",
+          "limit": 5
+        },
+        "file_path": "docs/docs/hooks.py"
+      },
+      {
+        "index": 19,
+        "timestamp": 214.6,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/ci/check_mkdocs_config.py",
+          "limit": 5
+        },
+        "file_path": "docs/ci/check_mkdocs_config.py"
+      },
+      {
+        "index": 20,
+        "timestamp": 218.08,
+        "tool_name": "Edit",
+        "tool_input": {
+          "replace_all": false,
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+          "old_string": "\"\"\"Main entry point for the documentation build process.\"\"\"",
+          "new_string": "\"\"\"Main entry point for the documentation build process.\"\"\"\n# @concept: doc-build, reports-labels, settings-configuration\n# @docs: README.md, docs/report/index.md, docs/settings/global.md\n# @related: doc-build, rest-api, plugin-system"
+        },
+        "file_path": "docs/main.py"
+      },
+      {
+        "index": 21,
+        "timestamp": 221.041,
+        "tool_name": "Edit",
+        "tool_input": {
+          "replace_all": false,
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py",
+          "old_string": "\"\"\"Extract API schema and split into smaller subsections.\"\"\"",
+          "new_string": "\"\"\"Extract API schema and split into smaller subsections.\"\"\"\n# @concept: rest-api, doc-build\n# @docs: docs/api/schema.md, docs/api/index.md\n# @related: rest-api, plugin-system"
+        },
+        "file_path": "docs/extract_schema.py"
+      },
+      {
+        "index": 22,
+        "timestamp": 225.316,
+        "tool_name": "Edit",
+        "tool_input": {
+          "replace_all": false,
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/hooks.py",
+          "old_string": "\"\"\"Custom mkdocs hooks, using the mkdocs-simple-hooks plugin.\"\"\"",
+          "new_string": "\"\"\"Custom mkdocs hooks, using the mkdocs-simple-hooks plugin.\"\"\"\n# @concept: doc-build\n# @docs: README.md\n# @related: settings-configuration, getting-started"
+        },
+        "file_path": "docs/docs/hooks.py"
+      },
+      {
+        "index": 23,
+        "timestamp": 229.509,
+        "tool_name": "Edit",
+        "tool_input": {
+          "replace_all": false,
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/ci/check_mkdocs_config.py",
+          "old_string": "\"\"\"Check mkdocs.yml config file for errors.\"\"\"",
+          "new_string": "\"\"\"Check mkdocs.yml config file for errors.\"\"\"\n# @concept: doc-build\n# @docs: README.md\n# @related: getting-started"
+        },
+        "file_path": "docs/ci/check_mkdocs_config.py"
+      },
+      {
+        "index": 24,
+        "timestamp": 234.085,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+          "limit": 30,
+          "offset": 1
+        },
+        "file_path": "docs/main.py"
+      },
+      {
+        "index": 25,
+        "timestamp": 241.889,
+        "tool_name": "Edit",
+        "tool_input": {
+          "replace_all": false,
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+          "old_string": "    @env.macro\n    def templatefile(filename):",
+          "new_string": "    @env.macro\n    def templatefile(filename):  # @concept: reports-labels"
+        },
+        "file_path": "docs/main.py"
+      },
+      {
+        "index": 26,
+        "timestamp": 248.95,
+        "tool_name": "Edit",
+        "tool_input": {
+          "replace_all": false,
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+          "old_string": "    @env.macro\n    def globalsetting(key: str, short: bool = False, default: Optional[str] = None):",
+          "new_string": "    @env.macro\n    def globalsetting(key: str, short: bool = False, default: Optional[str] = None):  # @concept: settings-configuration"
+        },
+        "file_path": "docs/main.py"
+      },
+      {
+        "index": 27,
+        "timestamp": 252.438,
+        "tool_name": "Edit",
+        "tool_input": {
+          "replace_all": false,
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+          "old_string": "    @env.macro\n    def usersetting(key: str, short: bool = False):",
+          "new_string": "    @env.macro\n    def usersetting(key: str, short: bool = False):  # @concept: settings-configuration"
+        },
+        "file_path": "docs/main.py"
+      },
+      {
+        "index": 28,
+        "timestamp": 255.991,
+        "tool_name": "Edit",
+        "tool_input": {
+          "replace_all": false,
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+          "old_string": "    @env.macro\n    def tags_and_filters():",
+          "new_string": "    @env.macro\n    def tags_and_filters():  # @concept: reports-labels, plugin-system"
+        },
+        "file_path": "docs/main.py"
+      },
+      {
+        "index": 29,
+        "timestamp": 259.883,
+        "tool_name": "Edit",
+        "tool_input": {
+          "replace_all": false,
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py",
+          "old_string": "    @env.macro\n    def report_context(type_: Literal['models', 'base'], model: str):",
+          "new_string": "    @env.macro\n    def report_context(type_: Literal['models', 'base'], model: str):  # @concept: reports-labels"
+        },
+        "file_path": "docs/main.py"
+      },
+      {
+        "index": 30,
+        "timestamp": 264.024,
+        "tool_name": "Edit",
+        "tool_input": {
+          "replace_all": false,
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py",
+          "old_string": "def parse_api_file(filename: str):",
+          "new_string": "def parse_api_file(filename: str):  # @concept: rest-api"
+        },
+        "file_path": "docs/extract_schema.py"
+      },
+      {
+        "index": 31,
+        "timestamp": 267.239,
+        "tool_name": "Edit",
+        "tool_input": {
+          "replace_all": false,
+          "file_path": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py",
+          "old_string": "def generate_schema_file(key: str) -> None:",
+          "new_string": "def generate_schema_file(key: str) -> None:  # @concept: rest-api, doc-build"
+        },
+        "file_path": "docs/extract_schema.py"
+      },
+      {
+        "index": 32,
+        "timestamp": 272.701,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "python3 -c \"\nimport json\nwith open('/Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/.concept-index.json') as f:\n    data = json.load(f)\nprint('Version:', data['version'])\nprint('Strategy:', data['strategy'])\nprint('Concepts:', sorted(data['concepts'].keys()))\nprint('Total concepts:', len(data['concepts']))\nprint('Total files in file_index:', len(data['file_index']))\n# Verify all concept files are in file_index\nall_concept_files = set()\nfor c, v in data['concepts'].items():\n    for f in v['files']:\n        all_concept_files.add(f['path'])\nmissing = all_concept_files - set(data['file_index'].keys())\nprint('Files in concepts but missing from file_index:', missing if missing else 'None')\n\"\n",
+          "description": "Validate concept index JSON"
+        },
+        "file_path": null
+      },
+      {
+        "index": 33,
+        "timestamp": 277.474,
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "head -8 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/main.py && echo \"---\" && head -8 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/extract_schema.py && echo \"---\" && head -8 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/docs/hooks.py && echo \"---\" && head -8 /Users/aryagm/code/e3/concept-tagging-2/data/inventree/docs/ci/check_mkdocs_config.py",
+          "description": "Verify @concept tags in all Python files"
+        },
+        "file_path": null
+      },
+      {
+        "index": 34,
+        "timestamp": 281.93,
+        "tool_name": "TodoWrite",
+        "tool_input": {
+          "todos": [
+            {
+              "content": "Write .concept-index.json to repo root",
+              "activeForm": "Writing .concept-index.json to repo root",
+              "status": "completed"
+            },
+            {
+              "content": "Add @concept tags to Python source files",
+              "activeForm": "Adding @concept tags to Python source files",
+              "status": "completed"
+            }
+          ]
+        },
+        "file_path": null
+      }
+    ],
+    "total_turns": 36
+  }
+}

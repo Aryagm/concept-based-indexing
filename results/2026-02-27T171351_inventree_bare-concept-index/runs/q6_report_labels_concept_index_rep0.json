@@ -1,0 +1,312 @@
+{
+  "metadata": {
+    "question_id": "q6_report_labels",
+    "condition": "concept_index",
+    "rep": 0,
+    "model": "claude-sonnet-4-6",
+    "timestamp": "2026-02-27T17:27:27.068174+00:00"
+  },
+  "transcript": {
+    "messages": [
+      {
+        "index": 0,
+        "timestamp": 2.703,
+        "role": "system",
+        "content_type": "text",
+        "content": {
+          "subtype": "init",
+          "data": {
+            "type": "system",
+            "subtype": "init",
+            "cwd": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree",
+            "session_id": "f6f414cc-8b59-4b88-8cb4-525206676650",
+            "tools": [
+              "Task",
+              "TaskOutput",
+              "Bash",
+              "Glob",
+              "Grep",
+              "ExitPlanMode",
+              "Read",
+              "Edit",
+              "Write",
+              "NotebookEdit",
+              "WebFetch",
+              "TodoWrite",
+              "WebSearch",
+              "TaskStop",
+              "AskUserQuestion",
+              "Skill",
+              "EnterPlanMode",
+              "EnterWorktree",
+              "ToolSearch"
+            ],
+            "mcp_servers": [
+              {
+                "name": "claude.ai Gmail",
+                "status": "needs-auth"
+              },
+              {
+                "name": "claude.ai Google Calendar",
+                "status": "needs-auth"
+              }
+            ],
+            "model": "claude-sonnet-4-6",
+            "permissionMode": "bypassPermissions",
+            "slash_commands": [
+              "keybindings-help",
+              "debug",
+              "compact",
+              "context",
+              "cost",
+              "init",
+              "pr-comments",
+              "release-notes",
+              "review",
+              "security-review",
+              "extra-usage",
+              "insights"
+            ],
+            "apiKeySource": "none",
+            "claude_code_version": "2.1.52",
+            "output_style": "default",
+            "agents": [
+              "Bash",
+              "general-purpose",
+              "statusline-setup",
+              "Explore",
+              "Plan"
+            ],
+            "skills": [
+              "keybindings-help",
+              "debug"
+            ],
+            "plugins": [],
+            "uuid": "e718db42-b8b9-4e29-9bbc-1f1695d1c8f0",
+            "fast_mode_state": "off"
+          }
+        }
+      },
+      {
+        "index": 1,
+        "timestamp": 4.471,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": ".concept-index.json"
+          },
+          "id": "toolu_01TQH7gXTargypzSWXb4udK1"
+        }
+      },
+      {
+        "index": 2,
+        "timestamp": 5.143,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01TQH7gXTargypzSWXb4udK1",
+          "content": "     1\u2192{\n     2\u2192  \"version\": 2,\n     3\u2192  \"strategy\": \"top_down\",\n     4\u2192  \"generated_at\": \"2026-02-27T00:00:00Z\",\n     5\u2192  \"concepts\": {\n     6\u2192    \"part-management\": {\n     7\u2192      \"description\": \"Parts catalog, hierarchical categories, bill of materials (BOM), part parameters, pricing, and supplier/manufacturer part links\",\n     8\u2192      \"files\": [\n     9\u2192        {\"path\": \"src/backend/InvenTree/part/models.py\", \"role\": \"model\"},\n    10\u2192        {\"path\": \"src/backend/InvenTree/part/api.py\", \"role...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 3,
+        "timestamp": 11.966,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "The concept index points me to the **\"reporting\"** concept. Let me now read the key files to confirm what's stored where, and also check for a report API file (not listed in the index)."
+      },
+      {
+        "index": 4,
+        "timestamp": 12.375,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/report/models.py"
+          },
+          "id": "toolu_016jXyk7mxRUMH8dVUxbApPB"
+        }
+      },
+      {
+        "index": 5,
+        "timestamp": 12.835,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_016jXyk7mxRUMH8dVUxbApPB",
+          "content": "     1\u2192# @concept: reporting\n     2\u2192# @docs: docs/docs/api/schema/report.md, docs/docs/api/schema/label.md\n     3\u2192# @related: part-management, build-orders, inventory-stock, plugin-system\n     4\u2192\n     5\u2192\"\"\"Report template model definitions.\"\"\"\n     6\u2192\n     7\u2192import io\n     8\u2192import os\n     9\u2192import sys\n    10\u2192from datetime import date, datetime\n    11\u2192from typing import Optional, TypedDict, cast\n    12\u2192\n    13\u2192from django.conf import settings\n    14\u2192from django.contrib.auth.models import Abstrac...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 6,
+        "timestamp": 12.835,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Glob",
+          "input": {
+            "pattern": "src/backend/InvenTree/report/*.py"
+          },
+          "id": "toolu_01FJwc6XqGgFte8dcdTSvsyj"
+        }
+      },
+      {
+        "index": 7,
+        "timestamp": 13.098,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/report/serializers.py"
+          },
+          "id": "toolu_01PpNZDpMinYGk3QYzoX93Sh"
+        }
+      },
+      {
+        "index": 8,
+        "timestamp": 13.099,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01FJwc6XqGgFte8dcdTSvsyj",
+          "content": "/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/report/__init__.py\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/report/admin.py\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/report/api.py\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/report/apps.py\n/Users/aryagm/code/e3/concept-tagging-2/data/inventree/src/backend/InvenTree/report/helpers.py\n/Users/aryagm/code/e3/concept-tag...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 9,
+        "timestamp": 13.146,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01PpNZDpMinYGk3QYzoX93Sh",
+          "content": "     1\u2192# @concept: reporting\n     2\u2192# @docs: docs/docs/api/schema/report.md, docs/docs/api/schema/label.md\n     3\u2192# @related: part-management, build-orders, inventory-stock, plugin-system\n     4\u2192\n     5\u2192\"\"\"API serializers for the reporting models.\"\"\"\n     6\u2192\n     7\u2192from django.utils.translation import gettext_lazy as _\n     8\u2192\n     9\u2192from rest_framework import serializers\n    10\u2192\n    11\u2192import plugin.serializers\n    12\u2192import report.helpers\n    13\u2192import report.models\n    14\u2192from InvenTree.seria...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 10,
+        "timestamp": 15.605,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Now let me read the `report/api.py` to see the API endpoints:"
+      },
+      {
+        "index": 11,
+        "timestamp": 16.068,
+        "role": "assistant",
+        "content_type": "tool_use",
+        "content": {
+          "name": "Read",
+          "input": {
+            "file_path": "src/backend/InvenTree/report/api.py"
+          },
+          "id": "toolu_01Nzkm3P2Spe3ekGV5te39jw"
+        }
+      },
+      {
+        "index": 12,
+        "timestamp": 16.092,
+        "role": "user",
+        "content_type": "tool_result",
+        "content": {
+          "tool_use_id": "toolu_01Nzkm3P2Spe3ekGV5te39jw",
+          "content": "     1\u2192\"\"\"API functionality for the 'report' app.\"\"\"\n     2\u2192\n     3\u2192from django.core.exceptions import ValidationError\n     4\u2192from django.urls import include, path\n     5\u2192from django.utils.decorators import method_decorator\n     6\u2192from django.utils.translation import gettext_lazy as _\n     7\u2192from django.views.decorators.cache import never_cache\n     8\u2192\n     9\u2192import django_filters.rest_framework.filters as rest_filters\n    10\u2192from django_filters.rest_framework import DjangoFilterBackend\n    11\u2192f...[truncated]",
+          "is_error": null
+        }
+      },
+      {
+        "index": 13,
+        "timestamp": 40.096,
+        "role": "assistant",
+        "content_type": "text",
+        "content": "Here is a comprehensive summary of the findings:\n\n---\n\n## Label and Report Template Definitions\n\n### Where Templates Are Stored\n\n**`src/backend/InvenTree/report/models.py`** is the central location for all template model definitions. It contains:\n\n- **`ReportTemplateBase`** \u2013 Abstract base class shared by both reports and labels. Stores: `name`, `description`, `revision`, `model_type` (which InvenTree model the template applies to), `filters`, `filename_pattern`, `enabled`, and `attach_to_model`.\n- **`ReportTemplate`** \u2013 Concrete model for PDF report templates. Extra fields: `page_size`, `landscape`, `merge`. Template files are stored under `MEDIA_ROOT/report/report/` (HTML/Jinja2 files). API URL name: `api-report-template-list`.\n- **`LabelTemplate`** \u2013 Concrete model for label templates. Extra fields: `width` and `height` (in mm). Template files are stored under `MEDIA_ROOT/report/label/`. API URL name: `api-label-template-list`.\n- **`ReportSnippet`** \u2013 Reusable HTML partial files for inclusion in templates, stored at `MEDIA_ROOT/report/snippets/`.\n- **`ReportAsset`** \u2013 Image and asset files referenced by templates, stored at `MEDIA_ROOT/report/assets/`.\n\n**`src/backend/InvenTree/report/serializers.py`** defines the DRF serializers for all models above (`ReportTemplateSerializer`, `LabelTemplateSerializer`, `ReportPrintSerializer`, `LabelPrintSerializer`, `ReportSnippetSerializer`, `ReportAssetSerializer`).\n\n---\n\n### API Endpoints That Generate Them\n\n**`src/backend/InvenTree/report/api.py`** defines all the REST API endpoints:\n\n| Endpoint | View Class | URL Name | Purpose |\n|---|---|---|---|\n| `POST /label/print/` | `LabelPrint` | `api-label-print` | Print labels via a plugin |\n| `GET/POST /label/template/` | `LabelTemplateList` | `api-label-template-list` | List / create label templates |\n| `GET/PUT/DELETE /label/template/<pk>/` | `LabelTemplateDetail` | `api-label-template-detail` | Retrieve / update / delete a label template |\n| `POST /report/print/` | `ReportPrint` | `api-report-print` | Print reports (offloaded to background task) |\n| `GET/POST /report/template/` | `ReportTemplateList` | `api-report-template-list` | List / create report templates |\n| `GET/PUT/DELETE /report/template/<pk>/` | `ReportTemplateDetail` | `api-report-template-detail` | Retrieve / update / delete a report template |\n| `GET/POST /report/asset/` | `ReportAssetList` | `api-report-asset-list` | List / upload asset files |\n| `GET/PUT/DELETE /report/asset/<pk>/` | `ReportAssetDetail` | `api-report-asset-detail` | Manage a single asset |\n| `GET/POST /report/snippet/` | `ReportSnippetList` | `api-report-snippet-list` | List / upload snippets |\n| `GET/PUT/DELETE /report/snippet/<pk>/` | `ReportSnippetDetail` | `api-report-snippet-detail` | Manage a single snippet |\n\n---\n\nANSWER_FILES:\n- src/backend/InvenTree/report/models.py\n- src/backend/InvenTree/report/api.py\n- src/backend/InvenTree/report/serializers.py"
+      }
+    ],
+    "tool_events": [
+      {
+        "index": 0,
+        "timestamp": 4.471,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": ".concept-index.json"
+        },
+        "file_path": ".concept-index.json"
+      },
+      {
+        "index": 1,
+        "timestamp": 12.375,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/report/models.py"
+        },
+        "file_path": "src/backend/InvenTree/report/models.py"
+      },
+      {
+        "index": 2,
+        "timestamp": 12.835,
+        "tool_name": "Glob",
+        "tool_input": {
+          "pattern": "src/backend/InvenTree/report/*.py"
+        },
+        "file_path": null
+      },
+      {
+        "index": 3,
+        "timestamp": 13.098,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/report/serializers.py"
+        },
+        "file_path": "src/backend/InvenTree/report/serializers.py"
+      },
+      {
+        "index": 4,
+        "timestamp": 16.068,
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "src/backend/InvenTree/report/api.py"
+        },
+        "file_path": "src/backend/InvenTree/report/api.py"
+      }
+    ],
+    "total_turns": 6
+  },
+  "answer_files": [
+    "src/backend/InvenTree/report/models.py",
+    "src/backend/InvenTree/report/api.py",
+    "src/backend/InvenTree/report/serializers.py"
+  ],
+  "cost": {
+    "input_tokens": 6,
+    "output_tokens": 2401,
+    "total_cost_usd": 0.279791,
+    "wall_clock_secs": 40.17
+  },
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 27331,
+    "cache_read_input_tokens": 97834,
+    "output_tokens": 2401,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27331,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "is_error": false,
+  "error_msg": ""
+}

@@ -1,0 +1,15 @@
+[project]
+name = "concept-index"
+version = "0.1.0"
+description = "Build and maintain concept indexes for codebases — domain-aware navigation for AI agents"
+requires-python = ">=3.10"
+dependencies = [
+    "claude-agent-sdk>=0.1.41",
+]
+
+[project.scripts]
+concept-index = "concept_index.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"

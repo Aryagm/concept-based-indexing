@@ -1,0 +1,23 @@
+{
+  "started_at": "2026-02-27T17:13:51.413332+00:00",
+  "benchmark": "benchmarks/inventree.yaml",
+  "repo_url": "https://github.com/inventree/InvenTree.git",
+  "repo_ref": null,
+  "conditions": [
+    "bare",
+    "concept_index"
+  ],
+  "model": "claude-sonnet-4-6",
+  "reps": 1,
+  "max_parallel": 6,
+  "questions": [
+    "q1_part_model",
+    "q2_part_api",
+    "q3_stock_tracking",
+    "q4_permissions",
+    "q5_notifications",
+    "q6_report_labels",
+    "q7_frontend_part",
+    "q8_plugin_system"
+  ]
+}

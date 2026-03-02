@@ -1,0 +1,17 @@
+[project]
+name = "concept-tagging-2"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "claude-agent-sdk>=0.1.41",
+    "scipy>=1.10",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+]
+
+[project.scripts]
+concept-index = "concept_index.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
